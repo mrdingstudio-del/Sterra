@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sterra 魔法小屋 · 塔罗占卜</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,27 +12,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* 全局字体与暗夜天鹅绒渐变背景 */
+        /* 全局字体与暗夜紫罗兰星空背景 */
         :root {
             --gold-light: #f3dba8;
-            --gold-main: #e2c07d;
-            --gold-dim: #b8924a;
-            --bg-deep: #0b0918;
-            --bg-plum: #19132e;
+            --gold-main: #d9b872;
+            --gold-dim: #9e7d3c;
+            --bg-deep: #0e0918;
+            --bg-violet: #1a112c;
             --xhs-rose: #ff4d6a;
         }
 
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: #0e0918;
+        }
+
         body {
-            font-family: 'Noto Serif SC', 'Songti SC', serif;
-            background: radial-gradient(circle at 50% 15%, #20173b 0%, #120d24 50%, #090714 100%);
+            font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+            background: radial-gradient(circle at 50% 12%, #23163d 0%, #160e28 48%, #0e0918 100%);
             color: #f5efe6;
-            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
         .font-cinzel {
-            font-family: 'Cinzel', serif;
+            font-family: 'Cinzel', Georgia, serif;
         }
 
         /* 星空画布固定底层 */
@@ -45,41 +52,42 @@
             pointer-events: none;
         }
 
-        /* 玻璃拟态卡片 */
+        /* 玻璃拟态面板 */
         .mystic-glass {
-            background: linear-gradient(145deg, rgba(28, 21, 52, 0.72), rgba(14, 11, 28, 0.85));
+            background: linear-gradient(145deg, rgba(28, 19, 48, 0.78), rgba(14, 9, 24, 0.88));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(226, 192, 125, 0.24);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 219, 168, 0.12);
+            border: 1px solid rgba(217, 184, 114, 0.26);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 219, 168, 0.14);
         }
 
         /* 鎏金按钮样式 */
         .btn-gold {
-            background: linear-gradient(135deg, #c9a155 0%, #e8ca89 50%, #b58c3e 100%);
-            color: #161026;
-            box-shadow: 0 8px 25px rgba(226, 192, 125, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(135deg, #c29b4d 0%, #e7c984 50%, #ae8538 100%);
+            color: #160e26;
+            box-shadow: 0 8px 25px rgba(217, 184, 114, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.52);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .btn-gold:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(226, 192, 125, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 32px rgba(217, 184, 114, 0.42), inset 0 1px 2px rgba(255, 255, 255, 0.7);
             filter: brightness(1.06);
         }
         .btn-gold:active {
-            transform: translateY(0px) scale(0.98);
+            transform: translateY(0) scale(0.98);
         }
 
-        /* 3D 翻牌容器 */
+        /* 3D 翻牌容器（经典塔罗牌比例 ~10:17，适配单屏截图） */
         .card-scene {
             perspective: 1200px;
-            width: 248px;
-            height: 408px;
+            -webkit-perspective: 1200px;
+            width: 230px;
+            height: 391px;
         }
         @media (min-width: 640px) {
             .card-scene {
-                width: 268px;
-                height: 440px;
+                width: 252px;
+                height: 428px;
             }
         }
 
@@ -88,10 +96,12 @@
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
-            transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-transform-style: preserve-3d;
+            transition: transform 1.0s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .card-inner.is-flipped {
             transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
         }
 
         .card-face {
@@ -99,18 +109,73 @@
             inset: 0;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(226, 192, 125, 0.18);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68), 0 0 28px rgba(217, 184, 114, 0.2);
+            transform: translateZ(0);
         }
 
         .card-face-front {
             transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+            background: #140d24;
+            padding: 6px;
+            border: 1.5px solid rgba(217, 184, 114, 0.78);
         }
 
-        /* 逆位旋转内部画面 */
-        .artwork-reversed {
+        .card-art-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid rgba(217, 184, 114, 0.32);
+            background: #130c22;
+        }
+
+        /* 仅旋转牌面图片本身，绝不旋转任何文字 */
+        .card-artwork-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.45s ease;
+        }
+        .card-artwork-img.is-reversed {
             transform: rotate(180deg);
+        }
+
+        /* 柔和复古暗角，让原版伟特牌与暗夜紫金主题完美融合 */
+        .card-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            box-shadow: inset 0 0 22px rgba(14, 9, 24, 0.42);
+            border-radius: 9px;
+        }
+
+        /* 鎏金加载微光占位动画 */
+        @keyframes goldShimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                110deg,
+                #160f28 20%,
+                rgba(217, 184, 114, 0.22) 50%,
+                #160f28 80%
+            );
+            background-size: 200% 100%;
+            animation: goldShimmer 1.5s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 5;
         }
 
         /* 洗牌仪式动画 */
@@ -127,21 +192,21 @@
             50% { opacity: 0.9; transform: scale(1.08); }
         }
         .shuffle-left {
-            animation: floatShuffleLeft 0.75s ease-in-out infinite;
+            animation: floatShuffleLeft 0.72s ease-in-out infinite;
         }
         .shuffle-right {
-            animation: floatShuffleRight 0.75s ease-in-out infinite;
+            animation: floatShuffleRight 0.72s ease-in-out infinite;
         }
         .ritual-glow {
             animation: pulseGlow 1.4s ease-in-out infinite;
         }
 
-        /* 视图淡入过渡 */
+        /* 视图平滑淡入 */
         .fade-in-up {
-            animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -150,12 +215,12 @@
             width: 5px;
         }
         textarea::-webkit-scrollbar-thumb {
-            background: rgba(226, 192, 125, 0.3);
+            background: rgba(217, 184, 114, 0.32);
             border-radius: 999px;
         }
     </style>
 </head>
-<body class="relative flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+<body class="relative flex flex-col items-center justify-start px-4 pt-8 pb-10 sm:pt-12 sm:pb-14">
 
     <!-- 星空粒子背景 -->
     <canvas id="starfield"></canvas>
@@ -163,36 +228,44 @@
     <!-- 主内容容器 -->
     <main class="relative z-10 w-full max-w-md mx-auto flex flex-col items-center">
 
-        <!-- 顶部品牌标识：Sterra 魔法小屋 -->
-        <header class="text-center mb-6 sm:mb-8 select-none">
+        <!-- 顶部品牌标识（输入页与洗牌页完整展示） -->
+        <header id="brand-header-full" class="text-center mb-6 sm:mb-8 select-none">
             <div class="flex items-center justify-center gap-2.5 mb-2">
-                <!-- 左侧星月装饰 -->
-                <svg class="w-4 h-4 text-[#e2c07d] opacity-85" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="w-3.5 h-3.5 text-[#d9b872] opacity-85" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z"/>
                 </svg>
-                <span class="font-cinzel text-xs tracking-[0.35em] text-[#e2c07d]/80 uppercase">Mystic Tarot Sanctuary</span>
-                <svg class="w-4 h-4 text-[#e2c07d] opacity-85" viewBox="0 0 24 24" fill="currentColor">
+                <span class="font-cinzel text-[11px] tracking-[0.34em] text-[#d9b872]/80 uppercase">Mystic Tarot Sanctuary</span>
+                <svg class="w-3.5 h-3.5 text-[#d9b872] opacity-85" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z"/>
                 </svg>
             </div>
-            <h1 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-b from-[#f7e5bc] via-[#e2c07d] to-[#b58c3e]">
-                STERRA
+            <h1 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-b from-[#f8e6bd] via-[#d9b872] to-[#a88237] drop-shadow-[0_0_16px_rgba(217,184,114,0.28)]">
+                Sterra
             </h1>
-            <p class="mt-1 text-xs sm:text-sm tracking-[0.3em] text-[#d7cbe8]/75">魔 法 小 屋</p>
+            <p class="mt-1.5 text-xs sm:text-sm tracking-[0.35em] text-[#d7cbe8]/80">魔 法 小 屋</p>
+        </header>
+
+        <!-- 紧凑品牌标识（结果页专用，确保整页可单屏完整截图且绝不裁切） -->
+        <header id="brand-header-compact" class="hidden text-center mb-4 select-none">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-[#d9b872]/25 bg-[#160f28]/60">
+                <span class="font-cinzel text-sm font-semibold tracking-[0.18em] text-[#f3dba8]">Sterra</span>
+                <span class="text-[#d9b872]/50">·</span>
+                <span class="text-xs tracking-[0.26em] text-[#dfd4ec]">魔法小屋</span>
+            </div>
         </header>
 
         <!-- 视图 1：问题输入界面 -->
         <section id="input-view" class="w-full mystic-glass rounded-2xl p-6 sm:p-8 fade-in-up">
             <div class="flex items-center justify-center mb-5">
-                <div class="h-px w-10 bg-gradient-to-r from-transparent to-[#e2c07d]/50"></div>
-                <svg class="w-5 h-5 mx-3 text-[#e2c07d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                <div class="h-px w-10 bg-gradient-to-r from-transparent to-[#d9b872]/55"></div>
+                <svg class="w-5 h-5 mx-3 text-[#d9b872]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
-                <div class="h-px w-10 bg-gradient-to-l from-transparent to-[#e2c07d]/50"></div>
+                <div class="h-px w-10 bg-gradient-to-l from-transparent to-[#d9b872]/55"></div>
             </div>
 
             <label for="question-input" class="block text-center text-sm sm:text-base text-[#efe6d5] tracking-wider mb-4">
-                默念你的困惑，抽取今日专属牌谕
+                默念您的困惑，抽取专属塔罗牌谕
             </label>
 
             <div class="relative">
@@ -200,8 +273,8 @@
                     id="question-input"
                     rows="4"
                     maxlength="160"
-                    placeholder="静下心来，输入你此刻想占卜的问题..."
-                    class="w-full rounded-xl bg-[#0d0a1c]/80 border border-[#e2c07d]/30 px-4 py-3.5 text-sm sm:text-base text-[#f7f2e8] placeholder-[#9e93b8]/70 focus:outline-none focus:border-[#e2c07d] focus:ring-1 focus:ring-[#e2c07d]/50 transition resize-none leading-relaxed"
+                    placeholder="请静心默念并输入您想占卜的问题..."
+                    class="w-full rounded-xl bg-[#0d0818]/80 border border-[#d9b872]/30 px-4 py-3.5 text-sm sm:text-base text-[#f7f2e8] placeholder-[#9e93b8]/70 focus:outline-none focus:border-[#d9b872] focus:ring-1 focus:ring-[#d9b872]/50 transition resize-none leading-relaxed"
                 ></textarea>
             </div>
 
@@ -222,63 +295,75 @@
                 <span>Sterra占卜</span>
             </button>
 
-            <p class="mt-4 text-center text-[11px] text-[#b4a7cc]/60 tracking-widest">
+            <p class="mt-4 text-center text-[11px] text-[#b4a7cc]/65 tracking-widest">
                 78 张经典伟特塔罗 · 随机感应抽取
             </p>
         </section>
 
-        <!-- 视图 2：洗牌仪式过渡界面 -->
-        <section id="ritual-view" class="hidden w-full py-10 flex flex-col items-center justify-center">
+        <!-- 视图 2：洗牌仪式过渡界面（约 1.3s，同时后台预加载牌面图片） -->
+        <section id="ritual-view" class="hidden w-full py-12 flex flex-col items-center justify-center">
             <div class="relative w-44 h-64 flex items-center justify-center">
-                <!-- 星光光晕 -->
-                <div class="ritual-glow absolute w-52 h-52 rounded-full bg-[#e2c07d]/15 blur-2xl"></div>
-                <!-- 左侧洗牌卡 -->
-                <div class="shuffle-left absolute w-32 h-52 rounded-xl border border-[#e2c07d]/60 bg-[#140f29] shadow-xl overflow-hidden" id="ritual-card-left"></div>
-                <!-- 右侧洗牌卡 -->
-                <div class="shuffle-right absolute w-32 h-52 rounded-xl border border-[#e2c07d]/60 bg-[#140f29] shadow-xl overflow-hidden" id="ritual-card-right"></div>
-                <!-- 中心主卡 -->
-                <div class="relative z-10 w-32 h-52 rounded-xl border border-[#f3dba8]/80 bg-[#171130] shadow-2xl overflow-hidden" id="ritual-card-center"></div>
+                <div class="ritual-glow absolute w-52 h-52 rounded-full bg-[#d9b872]/15 blur-2xl"></div>
+                <div class="shuffle-left absolute w-32 h-52 rounded-xl border border-[#d9b872]/60 bg-[#140d26] shadow-xl overflow-hidden" id="ritual-card-left"></div>
+                <div class="shuffle-right absolute w-32 h-52 rounded-xl border border-[#d9b872]/60 bg-[#140d26] shadow-xl overflow-hidden" id="ritual-card-right"></div>
+                <div class="relative z-10 w-32 h-52 rounded-xl border border-[#f3dba8]/80 bg-[#18102e] shadow-2xl overflow-hidden" id="ritual-card-center"></div>
             </div>
-            <p class="mt-8 text-sm tracking-[0.3em] text-[#e2c07d]/90 animate-pulse">
-                正在连接星辰牌谕...
+            <p class="mt-8 text-sm tracking-[0.28em] text-[#e2c07d]/90 animate-pulse">
+                正在为您感应牌谕...
             </p>
         </section>
 
-        <!-- 视图 3：抽牌结果展示界面（严格不展示任何解读内容） -->
+        <!-- 视图 3：抽牌结果展示界面（严格不展示任何解读内容，所有文字 100% 正向显示） -->
         <section id="result-view" class="hidden w-full flex flex-col items-center fade-in-up">
 
             <!-- 顶部轻量展示用户问题，便于截图发给占卜师 -->
-            <div class="w-full mb-5 px-4 py-2.5 rounded-xl bg-[#16112b]/70 border border-[#e2c07d]/20 text-center">
-                <p class="text-[11px] tracking-[0.22em] text-[#e2c07d]/70 mb-0.5">所占问题</p>
+            <div class="w-full mb-4 px-4 py-2.5 rounded-xl bg-[#160f28]/75 border border-[#d9b872]/22 text-center">
+                <p class="text-[11px] tracking-[0.24em] text-[#d9b872]/75 mb-0.5">所占问题</p>
                 <p id="display-question" class="text-xs sm:text-sm text-[#ece3f5] leading-relaxed break-words"></p>
             </div>
 
-            <!-- 3D 翻牌容器 -->
-            <div class="card-scene mb-5">
+            <!-- 3D 翻牌容器（牌面内零文字，仅展示真实伟特塔罗插画） -->
+            <div class="card-scene mb-4">
                 <div id="tarot-card-inner" class="card-inner">
                     <!-- 卡背 -->
                     <div id="card-back-face" class="card-face"></div>
-                    <!-- 卡面（动态生成 SVG） -->
-                    <div id="card-front-face" class="card-face card-face-front"></div>
+                    <!-- 卡面 -->
+                    <div class="card-face card-face-front">
+                        <div id="card-art-frame" class="card-art-frame">
+                            <!-- 鎏金加载微光占位 -->
+                            <div id="card-shimmer" class="shimmer-overlay">
+                                <svg class="w-7 h-7 text-[#d9b872]/75 animate-spin" style="animation-duration: 3.5s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                                </svg>
+                                <span class="text-[11px] tracking-[0.22em] text-[#e2c07d]/80">牌面显现中</span>
+                            </div>
+                            <!-- 真实伟特塔罗图片容器 -->
+                            <img id="card-artwork-img" class="card-artwork-img opacity-0" alt="" decoding="async" />
+                            <!-- 全部网络源失败时的精致备用 SVG 容器（文字始终正向） -->
+                            <div id="card-fallback-svg" class="hidden w-full h-full"></div>
+                            <!-- 柔和复古暗角 -->
+                            <div class="card-vignette"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- 仅展示牌名与正逆位（无任何解读文案） -->
-            <div class="text-center mb-6">
+            <!-- 牌名与正逆位标识（100% 正向显示，无任何解读文案） -->
+            <div class="text-center mb-5">
                 <div class="flex items-center justify-center gap-2.5">
-                    <h2 id="card-name-cn" class="text-2xl sm:text-3xl font-semibold tracking-[0.15em] text-[#f5e1b5]"></h2>
+                    <h2 id="card-name-cn" class="text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-[#f5e1b5]"></h2>
                     <span id="card-orientation-badge" class="px-2.5 py-0.5 rounded-full text-xs tracking-widest border"></span>
                 </div>
                 <p id="card-name-en" class="font-cinzel mt-1 text-xs sm:text-sm tracking-[0.22em] text-[#c7b8dd]/80 uppercase"></p>
             </div>
 
             <!-- 魔法小屋解读引导与小红书优惠卡片 -->
-            <div class="w-full mystic-glass rounded-2xl p-5 sm:p-6 text-center space-y-3.5">
+            <div class="w-full mystic-glass rounded-2xl p-5 text-center space-y-3">
                 <p class="text-sm sm:text-[15px] text-[#f2eadb] leading-relaxed tracking-wide">
                     解读意思可到我们的魔法小屋，我们的塔罗占卜师为您解读牌谕。
                 </p>
 
-                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#e2c07d]/30 to-transparent"></div>
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#d9b872]/30 to-transparent"></div>
 
                 <div class="text-xs sm:text-sm text-[#dfd4ec] leading-relaxed space-y-2">
                     <p>
@@ -296,7 +381,7 @@
             <button
                 id="reset-btn"
                 type="button"
-                class="mt-6 px-7 py-2.5 rounded-full border border-[#e2c07d]/40 text-xs sm:text-sm tracking-[0.22em] text-[#e2c07d] hover:bg-[#e2c07d]/12 hover:border-[#e2c07d]/75 transition cursor-pointer"
+                class="mt-5 px-7 py-2.5 rounded-full border border-[#d9b872]/40 text-xs sm:text-sm tracking-[0.22em] text-[#d9b872] hover:bg-[#d9b872]/12 hover:border-[#d9b872]/75 transition cursor-pointer"
             >
                 重新占卜
             </button>
@@ -312,7 +397,8 @@
             const canvas = document.getElementById('starfield');
             const ctx = canvas.getContext('2d');
             let stars = [];
-            let width, height;
+            let width = 0;
+            let height = 0;
 
             function resize() {
                 width = canvas.width = window.innerWidth;
@@ -350,78 +436,73 @@
         })();
 
         /**
-         * 2. 完整的 78 张标准伟特塔罗牌数据
-         *    - 22 张大阿卡纳 (Major Arcana)
-         *    - 56 张小阿卡纳 (Minor Arcana: 4 花色 × 14 张)
+         * 2. 完整的 78 张 1909/1910 伟特塔罗牌数据
+         *    包含标准短码 code 与 Wikimedia Commons 原图文件名 wikiFile
          */
         const MAJOR_ARCANA = [
-            { id: 'major_0',  numeral: '0',    cn: '愚者',     en: 'The Fool',             emblem: 'fool' },
-            { id: 'major_1',  numeral: 'I',    cn: '魔术师',   en: 'The Magician',         emblem: 'magician' },
-            { id: 'major_2',  numeral: 'II',   cn: '女祭司',   en: 'The High Priestess',   emblem: 'priestess' },
-            { id: 'major_3',  numeral: 'III',  cn: '皇后',     en: 'The Empress',          emblem: 'empress' },
-            { id: 'major_4',  numeral: 'IV',   cn: '皇帝',     en: 'The Emperor',          emblem: 'emperor' },
-            { id: 'major_5',  numeral: 'V',    cn: '教皇',     en: 'The Hierophant',       emblem: 'hierophant' },
-            { id: 'major_6',  numeral: 'VI',   cn: '恋人',     en: 'The Lovers',           emblem: 'lovers' },
-            { id: 'major_7',  numeral: 'VII',  cn: '战车',     en: 'The Chariot',          emblem: 'chariot' },
-            { id: 'major_8',  numeral: 'VIII', cn: '力量',     en: 'Strength',             emblem: 'strength' },
-            { id: 'major_9',  numeral: 'IX',   cn: '隐士',     en: 'The Hermit',           emblem: 'hermit' },
-            { id: 'major_10', numeral: 'X',    cn: '命运之轮', en: 'Wheel of Fortune',     emblem: 'wheel' },
-            { id: 'major_11', numeral: 'XI',   cn: '正义',     en: 'Justice',              emblem: 'justice' },
-            { id: 'major_12', numeral: 'XII',  cn: '倒吊人',   en: 'The Hanged Man',       emblem: 'hanged' },
-            { id: 'major_13', numeral: 'XIII', cn: '死神',     en: 'Death',                emblem: 'death' },
-            { id: 'major_14', numeral: 'XIV',  cn: '节制',     en: 'Temperance',           emblem: 'temperance' },
-            { id: 'major_15', numeral: 'XV',   cn: '恶魔',     en: 'The Devil',            emblem: 'devil' },
-            { id: 'major_16', numeral: 'XVI',  cn: '高塔',     en: 'The Tower',            emblem: 'tower' },
-            { id: 'major_17', numeral: 'XVII', cn: '星星',     en: 'The Star',             emblem: 'star' },
-            { id: 'major_18', numeral: 'XVIII',cn: '月亮',     en: 'The Moon',             emblem: 'moon' },
-            { id: 'major_19', numeral: 'XIX',  cn: '太阳',     en: 'The Sun',              emblem: 'sun' },
-            { id: 'major_20', numeral: 'XX',   cn: '审判',     en: 'Judgement',            emblem: 'judgement' },
-            { id: 'major_21', numeral: 'XXI',  cn: '世界',     en: 'The World',            emblem: 'world' }
-        ].map(c => ({ ...c, arcana: 'major' }));
+            { numeral: '0',    cn: '愚者',     en: 'The Fool',           code: 'ar00', wikiFile: 'RWS Tarot 1910 - 00 The Fool.png' },
+            { numeral: 'I',    cn: '魔术师',   en: 'The Magician',       code: 'ar01', wikiFile: 'RWS Tarot 1910 - 01 The Magician.png' },
+            { numeral: 'II',   cn: '女祭司',   en: 'The High Priestess', code: 'ar02', wikiFile: 'RWS Tarot 1910 - 02 The High Priestess.png' },
+            { numeral: 'III',  cn: '皇后',     en: 'The Empress',        code: 'ar03', wikiFile: 'RWS Tarot 1910 - 03 The Empress.png' },
+            { numeral: 'IV',   cn: '皇帝',     en: 'The Emperor',        code: 'ar04', wikiFile: 'RWS Tarot 1910 - 04 The Emperor.png' },
+            { numeral: 'V',    cn: '教皇',     en: 'The Hierophant',     code: 'ar05', wikiFile: 'RWS Tarot 1910 - 05 The Hierophant.png' },
+            { numeral: 'VI',   cn: '恋人',     en: 'The Lovers',         code: 'ar06', wikiFile: 'RWS Tarot 1910 - 06 The Lovers.png' },
+            { numeral: 'VII',  cn: '战车',     en: 'The Chariot',        code: 'ar07', wikiFile: 'RWS Tarot 1910 - 07 The Chariot.png' },
+            { numeral: 'VIII', cn: '力量',     en: 'Strength',           code: 'ar08', wikiFile: 'RWS Tarot 1910 - 08 Strength.png' },
+            { numeral: 'IX',   cn: '隐士',     en: 'The Hermit',         code: 'ar09', wikiFile: 'RWS Tarot 1910 - 09 The Hermit.png' },
+            { numeral: 'X',    cn: '命运之轮', en: 'Wheel of Fortune',   code: 'ar10', wikiFile: 'RWS Tarot 1910 - 10 Wheel of Fortune.png' },
+            { numeral: 'XI',   cn: '正义',     en: 'Justice',            code: 'ar11', wikiFile: 'RWS Tarot 1910 - 11 Justice.png' },
+            { numeral: 'XII',  cn: '倒吊人',   en: 'The Hanged Man',     code: 'ar12', wikiFile: 'RWS Tarot 1910 - 12 The Hanged Man.png' },
+            { numeral: 'XIII', cn: '死神',     en: 'Death',              code: 'ar13', wikiFile: 'RWS Tarot 1910 - 13 Death.png' },
+            { numeral: 'XIV',  cn: '节制',     en: 'Temperance',         code: 'ar14', wikiFile: 'RWS Tarot 1910 - 14 Temperance.png' },
+            { numeral: 'XV',   cn: '恶魔',     en: 'The Devil',          code: 'ar15', wikiFile: 'RWS Tarot 1910 - 15 The Devil.png' },
+            { numeral: 'XVI',  cn: '高塔',     en: 'The Tower',          code: 'ar16', wikiFile: 'RWS Tarot 1910 - 16 The Tower.png' },
+            { numeral: 'XVII', cn: '星星',     en: 'The Star',           code: 'ar17', wikiFile: 'RWS Tarot 1910 - 17 The Star.png' },
+            { numeral: 'XVIII',cn: '月亮',     en: 'The Moon',           code: 'ar18', wikiFile: 'RWS Tarot 1910 - 18 The Moon.png' },
+            { numeral: 'XIX',  cn: '太阳',     en: 'The Sun',            code: 'ar19', wikiFile: 'RWS Tarot 1910 - 19 The Sun.png' },
+            { numeral: 'XX',   cn: '审判',     en: 'Judgement',          code: 'ar20', wikiFile: 'RWS Tarot 1910 - 20 Judgement.png' },
+            { numeral: 'XXI',  cn: '世界',     en: 'The World',          code: 'ar21', wikiFile: 'RWS Tarot 1910 - 21 The World.png' }
+        ].map(card => ({ ...card, arcana: 'major' }));
 
         const SUITS = [
-            { key: 'wands',     cn: '权杖', en: 'Wands' },
-            { key: 'cups',      cn: '圣杯', en: 'Cups' },
-            { key: 'swords',    cn: '宝剑', en: 'Swords' },
-            { key: 'pentacles', cn: '星币', en: 'Pentacles' }
+            { key: 'wands',     cn: '权杖', en: 'Wands',     prefix: 'wa', wikiSuit: 'Wands' },
+            { key: 'cups',      cn: '圣杯', en: 'Cups',      prefix: 'cu', wikiSuit: 'Cups' },
+            { key: 'swords',    cn: '宝剑', en: 'Swords',    prefix: 'sw', wikiSuit: 'Swords' },
+            { key: 'pentacles', cn: '星币', en: 'Pentacles', prefix: 'pe', wikiSuit: 'Pentacles' }
         ];
 
         const MINOR_RANKS = [
-            { rank: 1,  numeral: 'I',    cn: '王牌', en: 'Ace',    isCourt: false },
-            { rank: 2,  numeral: 'II',   cn: '二',   en: 'Two',    isCourt: false },
-            { rank: 3,  numeral: 'III',  cn: '三',   en: 'Three',  isCourt: false },
-            { rank: 4,  numeral: 'IV',   cn: '四',   en: 'Four',   isCourt: false },
-            { rank: 5,  numeral: 'V',    cn: '五',   en: 'Five',   isCourt: false },
-            { rank: 6,  numeral: 'VI',   cn: '六',   en: 'Six',    isCourt: false },
-            { rank: 7,  numeral: 'VII',  cn: '七',   en: 'Seven',  isCourt: false },
-            { rank: 8,  numeral: 'VIII', cn: '八',   en: 'Eight',  isCourt: false },
-            { rank: 9,  numeral: 'IX',   cn: '九',   en: 'Nine',   isCourt: false },
-            { rank: 10, numeral: 'X',    cn: '十',   en: 'Ten',    isCourt: false },
-            { rank: 11, numeral: 'PAGE',   cn: '侍从', en: 'Page',   isCourt: true, courtType: 'page' },
-            { rank: 12, numeral: 'KNIGHT', cn: '骑士', en: 'Knight', isCourt: true, courtType: 'knight' },
-            { rank: 13, numeral: 'QUEEN',  cn: '王后', en: 'Queen',  isCourt: true, courtType: 'queen' },
-            { rank: 14, numeral: 'KING',   cn: '国王', en: 'King',   isCourt: true, courtType: 'king' }
+            { codeSuffix: 'ac', wikiRank: '01 (Ace)',    numeral: 'ACE',    cn: '王牌', en: 'Ace' },
+            { codeSuffix: '02', wikiRank: '02',          numeral: 'II',     cn: '二',   en: 'Two' },
+            { codeSuffix: '03', wikiRank: '03',          numeral: 'III',    cn: '三',   en: 'Three' },
+            { codeSuffix: '04', wikiRank: '04',          numeral: 'IV',     cn: '四',   en: 'Four' },
+            { codeSuffix: '05', wikiRank: '05',          numeral: 'V',      cn: '五',   en: 'Five' },
+            { codeSuffix: '06', wikiRank: '06',          numeral: 'VI',     cn: '六',   en: 'Six' },
+            { codeSuffix: '07', wikiRank: '07',          numeral: 'VII',    cn: '七',   en: 'Seven' },
+            { codeSuffix: '08', wikiRank: '08',          numeral: 'VIII',   cn: '八',   en: 'Eight' },
+            { codeSuffix: '09', wikiRank: '09',          numeral: 'IX',     cn: '九',   en: 'Nine' },
+            { codeSuffix: '10', wikiRank: '10',          numeral: 'X',      cn: '十',   en: 'Ten' },
+            { codeSuffix: 'pa', wikiRank: '11 (Page)',   numeral: 'PAGE',   cn: '侍从', en: 'Page' },
+            { codeSuffix: 'kn', wikiRank: '12 (Knight)', numeral: 'KNIGHT', cn: '骑士', en: 'Knight' },
+            { codeSuffix: 'qu', wikiRank: '13 (Queen)',  numeral: 'QUEEN',  cn: '王后', en: 'Queen' },
+            { codeSuffix: 'ki', wikiRank: '14 (King)',   numeral: 'KING',   cn: '国王', en: 'King' }
         ];
 
         const MINOR_ARCANA = [];
         for (const suit of SUITS) {
-            for (const r of MINOR_RANKS) {
+            for (const rank of MINOR_RANKS) {
                 MINOR_ARCANA.push({
-                    id: `${suit.key}_${r.rank}`,
                     arcana: 'minor',
                     suit: suit.key,
-                    suitCn: suit.cn,
-                    rank: r.rank,
-                    numeral: r.numeral,
-                    isCourt: r.isCourt,
-                    courtType: r.courtType || null,
-                    cn: `${suit.cn}${r.cn}`,
-                    en: `${r.en} of ${suit.en}`
+                    numeral: rank.numeral,
+                    code: `${suit.prefix}${rank.codeSuffix}`,
+                    wikiFile: `RWS Tarot 1910 - ${suit.wikiSuit} ${rank.wikiRank}.png`,
+                    cn: `${suit.cn}${rank.cn}`,
+                    en: `${rank.en} of ${suit.en}`
                 });
             }
         }
 
-        // 完整 78 张牌组
         const FULL_TAROT_DECK = [...MAJOR_ARCANA, ...MINOR_ARCANA];
 
         /**
@@ -429,303 +510,138 @@
          */
         function getCardBackSVG() {
             return `
-            <svg viewBox="0 0 280 460" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 280 476" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="backBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#1a1333"/>
-                        <stop offset="50%" stop-color="#110c24"/>
-                        <stop offset="100%" stop-color="#1d1438"/>
+                        <stop offset="0%" stop-color="#1c1233"/>
+                        <stop offset="50%" stop-color="#110b22"/>
+                        <stop offset="100%" stop-color="#1e1338"/>
                     </linearGradient>
                     <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#f7e5bc"/>
-                        <stop offset="50%" stop-color="#d8b267"/>
-                        <stop offset="100%" stop-color="#a67c37"/>
+                        <stop offset="50%" stop-color="#d9b872"/>
+                        <stop offset="100%" stop-color="#a27a34"/>
                     </linearGradient>
                 </defs>
-                <rect width="280" height="460" rx="16" fill="url(#backBg)"/>
-                <!-- 双层外框 -->
-                <rect x="12" y="12" width="256" height="436" rx="10" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
-                <rect x="20" y="20" width="240" height="420" rx="6" fill="none" stroke="url(#goldGrad)" stroke-width="0.7" stroke-opacity="0.65"/>
+                <rect width="280" height="476" rx="14" fill="url(#backBg)"/>
+                <rect x="12" y="12" width="256" height="452" rx="9" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                <rect x="20" y="20" width="240" height="436" rx="5" fill="none" stroke="url(#goldGrad)" stroke-width="0.7" stroke-opacity="0.6"/>
                 <!-- 四角星芒 -->
                 <g fill="url(#goldGrad)" opacity="0.85">
                     <path d="M34 34 L36 40 L42 42 L36 44 L34 50 L32 44 L26 42 L32 40 Z"/>
                     <path d="M246 34 L248 40 L254 42 L248 44 L246 50 L244 44 L238 42 L244 40 Z"/>
-                    <path d="M34 410 L36 416 L42 418 L36 420 L34 426 L32 420 L26 418 L32 416 Z"/>
-                    <path d="M246 410 L248 416 L254 418 L248 420 L246 426 L244 420 L238 418 L244 416 Z"/>
+                    <path d="M34 426 L36 432 L42 434 L36 436 L34 442 L32 436 L26 434 L32 432 Z"/>
+                    <path d="M246 426 L248 432 L254 434 L248 436 L246 442 L244 436 L238 434 L244 432 Z"/>
                 </g>
                 <!-- 中心神圣几何与星月 -->
                 <g stroke="url(#goldGrad)" fill="none">
-                    <circle cx="140" cy="230" r="88" stroke-width="0.9" stroke-opacity="0.5"/>
-                    <circle cx="140" cy="230" r="74" stroke-width="1.2" stroke-dasharray="3 4"/>
-                    <circle cx="140" cy="230" r="56" stroke-width="1.3"/>
-                    <polygon points="140,145 212,230 140,315 68,230" stroke-width="0.9" stroke-opacity="0.75"/>
-                    <polygon points="140,165 196,230 140,295 84,230" stroke-width="0.7" stroke-opacity="0.45"/>
-                    <!-- 上下新月 -->
-                    <path d="M126 104 A18 18 0 1 0 154 104 A14 14 0 1 1 126 104 Z" fill="url(#goldGrad)" stroke="none"/>
-                    <path d="M126 356 A18 18 0 1 1 154 356 A14 14 0 1 0 126 356 Z" fill="url(#goldGrad)" stroke="none"/>
-                    <!-- 中心八芒星 -->
-                    <path d="M140 190 L147 223 L180 230 L147 237 L140 270 L133 237 L100 230 L133 223 Z" fill="url(#goldGrad)" stroke="none" opacity="0.9"/>
-                    <circle cx="140" cy="230" r="7" fill="#140f29" stroke="url(#goldGrad)" stroke-width="1.4"/>
+                    <circle cx="140" cy="238" r="88" stroke-width="0.9" stroke-opacity="0.48"/>
+                    <circle cx="140" cy="238" r="74" stroke-width="1.2" stroke-dasharray="3 4"/>
+                    <circle cx="140" cy="238" r="56" stroke-width="1.3"/>
+                    <polygon points="140,152 212,238 140,324 68,238" stroke-width="0.9" stroke-opacity="0.72"/>
+                    <polygon points="140,172 196,238 140,304 84,238" stroke-width="0.7" stroke-opacity="0.45"/>
+                    <path d="M126 110 A18 18 0 1 0 154 110 A14 14 0 1 1 126 110 Z" fill="url(#goldGrad)" stroke="none"/>
+                    <path d="M126 366 A18 18 0 1 1 154 366 A14 14 0 1 0 126 366 Z" fill="url(#goldGrad)" stroke="none"/>
+                    <path d="M140 198 L147 231 L180 238 L147 245 L140 278 L133 245 L100 238 L133 231 Z" fill="url(#goldGrad)" stroke="none" opacity="0.9"/>
+                    <circle cx="140" cy="238" r="7" fill="#140d26" stroke="url(#goldGrad)" stroke-width="1.4"/>
                 </g>
-                <!-- STERRA 字样 -->
-                <text x="140" y="68" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="12" letter-spacing="6" opacity="0.85">STERRA</text>
-                <text x="140" y="402" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="12" letter-spacing="6" opacity="0.85">STERRA</text>
+                <text x="140" y="72" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="11.5" letter-spacing="6" opacity="0.85">STERRA</text>
+                <text x="140" y="414" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="11.5" letter-spacing="6" opacity="0.85">STERRA</text>
             </svg>`;
         }
 
         /**
-         * 4. 22 张大阿卡纳专属鎏金线稿图腾
+         * 4. 终极离线备用 SVG（仅在全部 4 个网络图源均不可达时启用，确保所有文字 100% 正向）
          */
-        function getMajorEmblemSVG(emblem) {
-            const icons = {
-                fool: `
-                    <circle cx="140" cy="180" r="34" stroke-dasharray="3 3" opacity="0.6"/>
-                    <path d="M140 150 L145 175 L170 180 L145 185 L140 210 L135 185 L110 180 L135 175 Z" fill="url(#cardGold)"/>
-                    <path d="M90 275 Q140 245 190 275" stroke-width="1.6"/>
-                    <path d="M115 292 L140 262 L165 292" stroke-width="1.3"/>
-                    <circle cx="140" cy="242" r="6" fill="url(#cardGold)"/>`,
-                magician: `
-                    <path d="M112 162 C112 146 136 146 140 162 C144 178 168 178 168 162 C168 146 144 146 140 162 C136 178 112 178 112 162 Z" stroke-width="1.8"/>
-                    <line x1="140" y1="192" x2="140" y2="296" stroke-width="2.2"/>
-                    <path d="M140 184 L146 196 L140 202 L134 196 Z" fill="url(#cardGold)"/>
-                    <circle cx="104" cy="242" r="10"/><polygon points="176,232 186,252 166,252"/>`,
-                priestess: `
-                    <rect x="88" y="160" width="16" height="130" rx="2"/>
-                    <rect x="176" y="160" width="16" height="130" rx="2"/>
-                    <circle cx="140" cy="215" r="24"/>
-                    <path d="M112 200 A20 20 0 0 0 112 230" stroke-width="1.6"/>
-                    <path d="M168 200 A20 20 0 0 1 168 230" stroke-width="1.6"/>
-                    <path d="M120 272 A26 26 0 0 0 160 272 A20 20 0 0 1 120 272 Z" fill="url(#cardGold)"/>`,
-                empress: `
-                    <path d="M104 192 L116 164 L132 184 L140 156 L148 184 L164 164 L176 192 Z" stroke-width="1.6"/>
-                    <circle cx="140" cy="236" r="26" stroke-width="1.8"/>
-                    <line x1="140" y1="262" x2="140" y2="300" stroke-width="1.8"/>
-                    <line x1="124" y1="282" x2="156" y2="282" stroke-width="1.8"/>`,
-                emperor: `
-                    <path d="M98 190 L110 158 L128 180 L140 152 L152 180 L170 158 L182 190 Z" fill="url(#cardGold)" fill-opacity="0.18" stroke-width="1.8"/>
-                    <line x1="140" y1="205" x2="140" y2="298" stroke-width="2"/>
-                    <circle cx="140" cy="222" r="14" stroke-width="1.8"/>
-                    <line x1="118" y1="252" x2="162" y2="252" stroke-width="1.8"/>`,
-                hierophant: `
-                    <line x1="140" y1="152" x2="140" y2="296" stroke-width="2"/>
-                    <line x1="120" y1="172" x2="160" y2="172" stroke-width="1.8"/>
-                    <line x1="112" y1="192" x2="168" y2="192" stroke-width="1.8"/>
-                    <line x1="104" y1="212" x2="176" y2="212" stroke-width="1.8"/>
-                    <circle cx="118" cy="272" r="11"/><circle cx="162" cy="272" r="11"/>`,
-                lovers: `
-                    <circle cx="140" cy="176" r="20" stroke-width="1.5"/>
-                    <path d="M140 144 V152 M140 200 V208 M108 176 H116 M164 176 H172" stroke-width="1.4"/>
-                    <circle cx="118" cy="252" r="24" stroke-width="1.6"/>
-                    <circle cx="162" cy="252" r="24" stroke-width="1.6"/>
-                    <path d="M140 236 L146 252 L140 268 L134 252 Z" fill="url(#cardGold)"/>`,
-                chariot: `
-                    <polygon points="140,152 190,222 140,292 90,222" stroke-width="1.5"/>
-                    <circle cx="102" cy="266" r="18" stroke-width="1.6"/>
-                    <circle cx="178" cy="266" r="18" stroke-width="1.6"/>
-                    <path d="M140 176 L146 202 L172 208 L146 214 L140 240 L134 214 L108 208 L134 202 Z" fill="url(#cardGold)"/>`,
-                strength: `
-                    <path d="M110 172 C110 156 135 156 140 172 C145 188 170 188 170 172 C170 156 145 156 140 172 C135 188 110 188 110 172 Z" stroke-width="1.8"/>
-                    <circle cx="140" cy="245" r="34" stroke-width="1.8"/>
-                    <circle cx="140" cy="245" r="22" stroke-dasharray="4 4"/>
-                    <path d="M126 245 L140 231 L154 245 L140 259 Z" fill="url(#cardGold)"/>`,
-                hermit: `
-                    <polygon points="140,162 168,208 156,272 124,272 112,208" stroke-width="1.7"/>
-                    <line x1="140" y1="144" x2="140" y2="162" stroke-width="1.8"/>
-                    <path d="M140 198 L145 218 L165 223 L145 228 L140 248 L135 228 L115 223 L135 218 Z" fill="url(#cardGold)"/>
-                    <line x1="114" y1="286" x2="166" y2="286" stroke-width="1.6"/>`,
-                wheel: `
-                    <circle cx="140" cy="226" r="56" stroke-width="2"/>
-                    <circle cx="140" cy="226" r="38" stroke-width="1.3"/>
-                    <circle cx="140" cy="226" r="10" fill="url(#cardGold)"/>
-                    <line x1="140" y1="170" x2="140" y2="282" stroke-width="1.4"/>
-                    <line x1="84" y1="226" x2="196" y2="226" stroke-width="1.4"/>
-                    <line x1="100" y1="186" x2="180" y2="266" stroke-width="1.2"/>
-                    <line x1="180" y1="186" x2="100" y2="266" stroke-width="1.2"/>`,
-                justice: `
-                    <line x1="140" y1="154" x2="140" y2="294" stroke-width="2"/>
-                    <line x1="92" y1="196" x2="188" y2="196" stroke-width="1.8"/>
-                    <path d="M92 196 L78 242 H106 Z"/>
-                    <path d="M188 196 L174 242 H202 Z"/>
-                    <path d="M122 294 H158" stroke-width="2"/>`,
-                hanged: `
-                    <line x1="92" y1="168" x2="188" y2="168" stroke-width="2.2"/>
-                    <line x1="140" y1="168" x2="140" y2="246" stroke-width="1.6"/>
-                    <polygon points="140,246 114,208 166,208" stroke-width="1.5"/>
-                    <circle cx="140" cy="266" r="18" stroke-dasharray="3 3" stroke-width="1.6"/>
-                    <circle cx="140" cy="266" r="6" fill="url(#cardGold)"/>`,
-                death: `
-                    <path d="M104 268 Q128 162 184 176 Q142 192 132 276" stroke-width="2"/>
-                    <line x1="126" y1="296" x2="146" y2="166" stroke-width="1.8"/>
-                    <circle cx="164" cy="256" r="18" stroke-width="1.5"/>
-                    <circle cx="164" cy="256" r="7" fill="url(#cardGold)"/>`,
-                temperance: `
-                    <path d="M96 176 H128 L120 212 H104 Z" stroke-width="1.6"/>
-                    <path d="M152 246 H184 L176 282 H160 Z" stroke-width="1.6"/>
-                    <path d="M122 204 C138 214 142 234 158 248" stroke-width="2" stroke-dasharray="4 3"/>
-                    <polygon points="140,152 152,172 128,172" fill="url(#cardGold)"/>`,
-                devil: `
-                    <polygon points="140,282 100,178 180,178" stroke-width="1.8"/>
-                    <polygon points="140,164 104,254 176,254" stroke-width="1.2" opacity="0.65"/>
-                    <circle cx="140" cy="222" r="14" stroke-width="1.6"/>
-                    <path d="M108 164 Q122 146 140 162 Q158 146 172 164" stroke-width="1.6"/>`,
-                tower: `
-                    <rect x="116" y="186" width="48" height="106" stroke-width="1.8"/>
-                    <path d="M110 186 L120 166 L132 178 L140 160 L148 178 L160 166 L170 186" stroke-width="1.6"/>
-                    <polyline points="178,148 150,188 166,192 136,236" stroke-width="2.2" stroke="#f7e5bc"/>
-                    <rect x="132" y="256" width="16" height="36" rx="8"/>`,
-                star: `
-                    <path d="M140 156 L150 212 L206 222 L150 232 L140 288 L130 232 L74 222 L130 212 Z" fill="url(#cardGold)" fill-opacity="0.22" stroke-width="1.8"/>
-                    <circle cx="102" cy="176" r="4" fill="url(#cardGold)"/>
-                    <circle cx="178" cy="176" r="4" fill="url(#cardGold)"/>
-                    <circle cx="96" cy="268" r="3.5" fill="url(#cardGold)"/>
-                    <circle cx="184" cy="268" r="3.5" fill="url(#cardGold)"/>`,
-                moon: `
-                    <path d="M156 168 A54 54 0 1 0 156 280 A42 42 0 1 1 156 168 Z" fill="url(#cardGold)" fill-opacity="0.25" stroke-width="1.8"/>
-                    <circle cx="174" cy="196" r="4" fill="url(#cardGold)"/>
-                    <circle cx="186" cy="226" r="2.5" fill="url(#cardGold)"/>
-                    <path d="M90 296 Q115 286 140 296 T190 296" stroke-width="1.4"/>`,
-                sun: `
-                    <circle cx="140" cy="224" r="34" fill="url(#cardGold)" fill-opacity="0.22" stroke-width="2"/>
-                    <circle cx="140" cy="224" r="14" stroke-width="1.3"/>
-                    <g stroke-width="1.6">
-                        <line x1="140" y1="158" x2="140" y2="178"/><line x1="140" y1="270" x2="140" y2="290"/>
-                        <line x1="74" y1="224" x2="94" y2="224"/><line x1="186" y1="224" x2="206" y2="224"/>
-                        <line x1="93" y1="177" x2="107" y2="191"/><line x1="173" y1="257" x2="187" y2="271"/>
-                        <line x1="187" y1="177" x2="173" y2="191"/><line x1="107" y1="257" x2="93" y2="271"/>
-                    </g>`,
-                judgement: `
-                    <polygon points="140,158 124,234 156,234" stroke-width="1.7"/>
-                    <line x1="116" y1="234" x2="164" y2="234" stroke-width="2"/>
-                    <path d="M90 198 Q114 176 128 198" stroke-width="1.5"/>
-                    <path d="M190 198 Q166 176 152 198" stroke-width="1.5"/>
-                    <path d="M110 278 Q140 256 170 278" stroke-width="1.5"/>`,
-                world: `
-                    <ellipse cx="140" cy="226" rx="46" ry="66" stroke-width="2"/>
-                    <ellipse cx="140" cy="226" rx="34" ry="52" stroke-dasharray="4 4" stroke-width="1.2"/>
-                    <path d="M140 194 L147 219 L172 226 L147 233 L140 258 L133 233 L108 226 L133 219 Z" fill="url(#cardGold)"/>
-                    <circle cx="96" cy="166" r="4" fill="url(#cardGold)"/><circle cx="184" cy="166" r="4" fill="url(#cardGold)"/>
-                    <circle cx="96" cy="286" r="4" fill="url(#cardGold)"/><circle cx="184" cy="286" r="4" fill="url(#cardGold)"/>`
-            };
-            return `<g stroke="url(#cardGold)" fill="none" stroke-linecap="round" stroke-linejoin="round">${icons[emblem] || icons.star}</g>`;
+        function getFallbackCardSVG(card, isReversed) {
+            return `
+            <svg viewBox="0 0 260 442" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="fbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1d1336"/>
+                        <stop offset="100%" stop-color="#110b22"/>
+                    </linearGradient>
+                    <linearGradient id="fbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f7e5bc"/>
+                        <stop offset="100%" stop-color="#b89042"/>
+                    </linearGradient>
+                </defs>
+                <rect width="260" height="442" fill="url(#fbBg)"/>
+                <rect x="12" y="12" width="236" height="418" rx="8" fill="none" stroke="url(#fbGold)" stroke-width="1.2" stroke-opacity="0.7"/>
+                <g transform="${isReversed ? 'rotate(180 130 215)' : ''}" stroke="url(#fbGold)" fill="none" opacity="0.85">
+                    <circle cx="130" cy="215" r="64" stroke-width="1.2"/>
+                    <circle cx="130" cy="215" r="50" stroke-dasharray="3 4" stroke-width="1"/>
+                    <path d="M130 165 L139 206 L180 215 L139 224 L130 265 L121 224 L80 215 L121 206 Z" fill="url(#fbGold)" fill-opacity="0.22" stroke-width="1.3"/>
+                </g>
+                <!-- 备用卡文字始终正向 -->
+                <text x="130" y="54" text-anchor="middle" fill="url(#fbGold)" font-family="Cinzel, serif" font-size="14" letter-spacing="3">${card.numeral}</text>
+                <text x="130" y="374" text-anchor="middle" fill="#f7e7c4" font-family="Noto Serif SC, serif" font-size="18" font-weight="600" letter-spacing="3">${card.cn}</text>
+                <text x="130" y="396" text-anchor="middle" fill="url(#fbGold)" font-family="Cinzel, serif" font-size="9.5" letter-spacing="2" opacity="0.8">${card.en.toUpperCase()}</text>
+            </svg>`;
         }
 
         /**
-         * 5. 小阿卡纳四大花色单个图标生成器
+         * 5. 多线路真实伟特塔罗图片加载器（支持顺序回退与超时保护）
          */
-        function getSuitPip(suit, x, y, scale = 1) {
-            const shapes = {
-                wands: `
-                    <line x1="0" y1="-16" x2="0" y2="16" stroke="url(#cardGold)" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M0 -8 Q7 -13 6 -18 M0 2 Q-7 -2 -6 -7 M0 9 Q7 6 6 1" stroke="url(#cardGold)" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
-                cups: `
-                    <path d="M-10 -12 H10 L7 2 C5 8 -5 8 -7 2 Z" stroke="url(#cardGold)" stroke-width="1.8" fill="url(#cardGold)" fill-opacity="0.18"/>
-                    <line x1="0" y1="6" x2="0" y2="14" stroke="url(#cardGold)" stroke-width="1.8"/>
-                    <line x1="-7" y1="14" x2="7" y2="14" stroke="url(#cardGold)" stroke-width="1.8" stroke-linecap="round"/>`,
-                swords: `
-                    <line x1="0" y1="-17" x2="0" y2="15" stroke="url(#cardGold)" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="-8" y1="7" x2="8" y2="7" stroke="url(#cardGold)" stroke-width="1.8" stroke-linecap="round"/>
-                    <circle cx="0" cy="16" r="2.2" fill="url(#cardGold)"/>`,
-                pentacles: `
-                    <circle cx="0" cy="0" r="13" stroke="url(#cardGold)" stroke-width="1.7" fill="url(#cardGold)" fill-opacity="0.12"/>
-                    <polygon points="0,-10 2.9,-3.2 10,-3.2 4.3,1.2 6.5,8.2 0,4 -6.5,8.2 -4.3,1.2 -10,-3.2 -2.9,-3.2" stroke="url(#cardGold)" stroke-width="1.1" fill="none"/>`
-            };
-            return `<g transform="translate(${x}, ${y}) scale(${scale})">${shapes[suit]}</g>`;
+        function getImageCandidateUrls(card) {
+            return [
+                `https://fastly.jsdelivr.net/gh/seven102161/elaine-tarot-cards@main/cards/${card.code}.jpg`,
+                `https://cdn.jsdelivr.net/gh/seven102161/elaine-tarot-cards@main/cards/${card.code}.jpg`,
+                `https://www.sacred-texts.com/tarot/pkt/img/${card.code}.jpg`,
+                `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(card.wikiFile)}?width=600`
+            ];
         }
 
-        /**
-         * 6. 小阿卡纳牌面布局（数字牌 Ace–10 & 宫廷牌 Page–King）
-         */
-        function getMinorArtworkSVG(card) {
-            if (card.isCourt) {
-                const crowns = {
-                    page: `<path d="M124 184 Q140 164 156 184 Q140 176 124 184 Z" fill="url(#cardGold)" fill-opacity="0.3" stroke="url(#cardGold)" stroke-width="1.5"/>`,
-                    knight: `<polygon points="140,158 160,186 140,196 120,186" fill="url(#cardGold)" fill-opacity="0.22" stroke="url(#cardGold)" stroke-width="1.6"/>`,
-                    queen: `<path d="M112 190 L122 164 L133 180 L140 160 L147 180 L158 164 L168 190 Z" fill="url(#cardGold)" fill-opacity="0.22" stroke="url(#cardGold)" stroke-width="1.6"/>`,
-                    king: `<path d="M106 192 L114 160 L130 180 L140 154 L150 180 L166 160 L174 192 Z" fill="url(#cardGold)" fill-opacity="0.3" stroke="url(#cardGold)" stroke-width="1.8"/>`
+        function loadCardImageWithFallback(card, drawToken, onSuccess, onAllFailed) {
+            const urls = getImageCandidateUrls(card);
+            let index = 0;
+
+            function tryNext() {
+                if (drawToken !== currentDrawToken) return;
+                if (index >= urls.length) {
+                    onAllFailed();
+                    return;
+                }
+
+                const url = urls[index++];
+                const probe = new Image();
+                let settled = false;
+
+                const timer = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        probe.onload = null;
+                        probe.onerror = null;
+                        tryNext();
+                    }
+                }, 4500);
+
+                probe.onload = () => {
+                    if (settled || drawToken !== currentDrawToken) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    onSuccess(url);
                 };
-                return `
-                    <g>
-                        <rect x="86" y="144" width="108" height="164" rx="54" fill="none" stroke="url(#cardGold)" stroke-width="1.1" stroke-opacity="0.55"/>
-                        ${crowns[card.courtType]}
-                        ${getSuitPip(card.suit, 140, 246, 1.95)}
-                    </g>`;
+
+                probe.onerror = () => {
+                    if (settled || drawToken !== currentDrawToken) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    tryNext();
+                };
+
+                probe.src = url;
             }
 
-            // 数字牌 Ace(1) 到 10 的对称星阵排布
-            const layouts = {
-                1:  [[140, 226, 2.2]],
-                2:  [[140, 174, 1.35], [140, 278, 1.35]],
-                3:  [[140, 166, 1.2],  [106, 266, 1.2], [174, 266, 1.2]],
-                4:  [[106, 178, 1.15], [174, 178, 1.15], [106, 274, 1.15], [174, 274, 1.15]],
-                5:  [[104, 174, 1.1],  [176, 174, 1.1], [140, 226, 1.15], [104, 278, 1.1], [176, 278, 1.1]],
-                6:  [[106, 166, 1.05], [174, 166, 1.05], [106, 226, 1.05], [174, 226, 1.05], [106, 286, 1.05], [174, 286, 1.05]],
-                7:  [[140, 156, 0.98], [104, 198, 0.98], [176, 198, 0.98], [104, 246, 0.98], [176, 246, 0.98], [104, 294, 0.98], [176, 294, 0.98]],
-                8:  [[106, 158, 0.95], [174, 158, 0.95], [106, 204, 0.95], [174, 204, 0.95], [106, 250, 0.95], [174, 250, 0.95], [106, 296, 0.95], [174, 296, 0.95]],
-                9:  [[100, 162, 0.9],  [180, 162, 0.9],  [100, 208, 0.9],  [180, 208, 0.9],  [140, 226, 0.95], [100, 254, 0.9],  [180, 254, 0.9],  [100, 298, 0.9],  [180, 298, 0.9]],
-                10: [[100, 158, 0.88], [180, 158, 0.88], [140, 184, 0.88], [100, 212, 0.88], [180, 212, 0.88], [100, 252, 0.88], [180, 252, 0.88], [140, 274, 0.88], [100, 300, 0.88], [180, 300, 0.88]]
-            };
-
-            const coords = layouts[card.rank] || layouts[1];
-            return coords.map(([x, y, s]) => getSuitPip(card.suit, x, y, s)).join('');
+            tryNext();
         }
 
         /**
-         * 7. 完整单张塔罗牌面 SVG 生成器
+         * 6. 页面交互逻辑与状态管理
          */
-        function generateCardFrontSVG(card, isReversed) {
-            const innerArt = card.arcana === 'major'
-                ? getMajorEmblemSVG(card.emblem)
-                : getMinorArtworkSVG(card);
+        const brandHeaderFull = document.getElementById('brand-header-full');
+        const brandHeaderCompact = document.getElementById('brand-header-compact');
 
-            const arcanaLabel = card.arcana === 'major' ? 'MAJOR ARCANA' : 'MINOR ARCANA';
-
-            return `
-            <div class="w-full h-full ${isReversed ? 'artwork-reversed' : ''}">
-                <svg viewBox="0 0 280 460" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="frontBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#1d1538"/>
-                            <stop offset="50%" stop-color="#120d26"/>
-                            <stop offset="100%" stop-color="#191130"/>
-                        </linearGradient>
-                        <linearGradient id="cardGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f8e8c2"/>
-                            <stop offset="50%" stop-color="#e2c07d"/>
-                            <stop offset="100%" stop-color="#b0863a"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- 卡面底色 -->
-                    <rect width="280" height="460" rx="16" fill="url(#frontBg)"/>
-                    <!-- 鎏金古典边框 -->
-                    <rect x="12" y="12" width="256" height="436" rx="10" fill="none" stroke="url(#cardGold)" stroke-width="1.6"/>
-                    <rect x="20" y="20" width="240" height="420" rx="6" fill="none" stroke="url(#cardGold)" stroke-width="0.7" stroke-opacity="0.6"/>
-                    <!-- 拱形内框 -->
-                    <path d="M36 392 V132 A104 104 0 0 1 244 132 V392 Z" fill="none" stroke="url(#cardGold)" stroke-width="0.9" stroke-opacity="0.45"/>
-
-                    <!-- 顶部罗马数字 / 阶位 -->
-                    <text x="140" y="54" text-anchor="middle" fill="url(#cardGold)" font-family="Cinzel, serif" font-size="16" font-weight="600" letter-spacing="3">
-                        ${card.numeral}
-                    </text>
-                    <line x1="108" y1="64" x2="172" y2="64" stroke="url(#cardGold)" stroke-width="0.7" stroke-opacity="0.6"/>
-
-                    <!-- 中心主体图腾 / 花色排布 -->
-                    ${innerArt}
-
-                    <!-- 底部牌名区 -->
-                    <line x1="54" y1="392" x2="226" y2="392" stroke="url(#cardGold)" stroke-width="0.8" stroke-opacity="0.6"/>
-                    <text x="140" y="415" text-anchor="middle" fill="#f7e7c4" font-family="Noto Serif SC, serif" font-size="15" font-weight="600" letter-spacing="3">
-                        ${card.cn}
-                    </text>
-                    <text x="140" y="431" text-anchor="middle" fill="url(#cardGold)" font-family="Cinzel, serif" font-size="8.5" letter-spacing="2.2" opacity="0.75">
-                        ${arcanaLabel}
-                    </text>
-                </svg>
-            </div>`;
-        }
-
-        /**
-         * 8. 页面交互逻辑与状态管理
-         */
         const inputView = document.getElementById('input-view');
         const ritualView = document.getElementById('ritual-view');
         const resultView = document.getElementById('result-view');
@@ -738,10 +654,15 @@
         const displayQuestion = document.getElementById('display-question');
         const tarotCardInner = document.getElementById('tarot-card-inner');
         const cardBackFace = document.getElementById('card-back-face');
-        const cardFrontFace = document.getElementById('card-front-face');
+        const cardShimmer = document.getElementById('card-shimmer');
+        const cardArtworkImg = document.getElementById('card-artwork-img');
+        const cardFallbackSvg = document.getElementById('card-fallback-svg');
+
         const cardNameCn = document.getElementById('card-name-cn');
         const cardNameEn = document.getElementById('card-name-en');
         const cardOrientationBadge = document.getElementById('card-orientation-badge');
+
+        let currentDrawToken = 0;
 
         // 初始化洗牌动画与翻牌卡背
         const backMarkup = getCardBackSVG();
@@ -766,6 +687,9 @@
                 return;
             }
 
+            currentDrawToken += 1;
+            const drawToken = currentDrawToken;
+
             // 随机从 78 张牌中抽取 1 张，并 50/50 随机正逆位
             const randomIndex = Math.floor(Math.random() * FULL_TAROT_DECK.length);
             const drawnCard = FULL_TAROT_DECK[randomIndex];
@@ -774,42 +698,81 @@
             // 切换到洗牌仪式视图
             inputView.classList.add('hidden');
             resultView.classList.add('hidden');
+            brandHeaderFull.classList.remove('hidden');
+            brandHeaderCompact.classList.add('hidden');
             ritualView.classList.remove('hidden');
 
-            // 预备结果页内容（先重置为未翻转状态）
+            // 重置结果页卡牌状态
             tarotCardInner.classList.remove('is-flipped');
             displayQuestion.textContent = question;
-            cardFrontFace.innerHTML = generateCardFrontSVG(drawnCard, isReversed);
+
+            // 准备图片加载状态与仅作用于图片的正逆位旋转
+            cardShimmer.classList.remove('hidden');
+            cardFallbackSvg.classList.add('hidden');
+            cardFallbackSvg.innerHTML = '';
+            cardArtworkImg.classList.remove('hidden');
+            cardArtworkImg.classList.add('opacity-0');
+            cardArtworkImg.classList.toggle('is-reversed', isReversed);
+            cardArtworkImg.alt = `${drawnCard.cn} (${drawnCard.en})`;
+            cardArtworkImg.removeAttribute('src');
+
+            // 设置牌面下方的正向中英文名称与正逆位徽章
             cardNameCn.textContent = drawnCard.cn;
             cardNameEn.textContent = drawnCard.en;
-
             if (isReversed) {
                 cardOrientationBadge.textContent = '逆位';
                 cardOrientationBadge.className = 'px-2.5 py-0.5 rounded-full text-xs tracking-widest border border-[#e69aa8]/50 bg-[#e69aa8]/15 text-[#f7c0ca]';
             } else {
                 cardOrientationBadge.textContent = '正位';
-                cardOrientationBadge.className = 'px-2.5 py-0.5 rounded-full text-xs tracking-widest border border-[#e2c07d]/50 bg-[#e2c07d]/15 text-[#f3dba8]';
+                cardOrientationBadge.className = 'px-2.5 py-0.5 rounded-full text-xs tracking-widest border border-[#d9b872]/50 bg-[#d9b872]/15 text-[#f3dba8]';
             }
 
-            // 约 1.2 秒洗牌仪式后展示结果并触发 3D 翻牌
+            // 立即在洗牌期间后台预加载真实伟特塔罗牌面图片
+            loadCardImageWithFallback(
+                drawnCard,
+                drawToken,
+                (loadedUrl) => {
+                    if (drawToken !== currentDrawToken) return;
+                    cardArtworkImg.src = loadedUrl;
+                    cardArtworkImg.classList.remove('opacity-0');
+                    cardShimmer.classList.add('hidden');
+                },
+                () => {
+                    if (drawToken !== currentDrawToken) return;
+                    cardArtworkImg.classList.add('hidden');
+                    cardFallbackSvg.innerHTML = getFallbackCardSVG(drawnCard, isReversed);
+                    cardFallbackSvg.classList.remove('hidden');
+                    cardShimmer.classList.add('hidden');
+                }
+            );
+
+            // 约 1.3 秒洗牌仪式后展示结果页并触发 3D 翻牌
             setTimeout(() => {
+                if (drawToken !== currentDrawToken) return;
                 ritualView.classList.add('hidden');
+                brandHeaderFull.classList.add('hidden');
+                brandHeaderCompact.classList.remove('hidden');
                 resultView.classList.remove('hidden');
 
                 // 稍作停顿后执行流畅 3D 翻转
                 setTimeout(() => {
+                    if (drawToken !== currentDrawToken) return;
                     tarotCardInner.classList.add('is-flipped');
-                }, 140);
-            }, 1200);
+                }, 120);
+            }, 1300);
         });
 
         // 点击【重新占卜】重置页面
         resetBtn.addEventListener('click', () => {
+            currentDrawToken += 1;
             resultView.classList.add('hidden');
+            brandHeaderCompact.classList.add('hidden');
+            brandHeaderFull.classList.remove('hidden');
             tarotCardInner.classList.remove('is-flipped');
             questionInput.value = '';
             validationMsg.classList.add('hidden');
             inputView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             questionInput.focus();
         });
     </script>
