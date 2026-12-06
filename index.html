@@ -46,12 +46,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: max(24px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
+            padding: max(26px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
             position: relative;
         }
 
         /* =========================================================
-           2. 星空画布与氛围光晕（严格 pointer-events: none，绝不遮挡点击）
+           2. 星空画布与氛围光晕（pointer-events: none 绝不遮挡点击）
            ========================================================= */
         #starfield {
             position: fixed;
@@ -124,7 +124,7 @@
             padding: 7px 20px;
             border-radius: 999px;
             background: rgba(22, 14, 41, 0.72);
-            border: 1px solid rgba(216, 181, 108, 0.32);
+            border: 1px solid rgba(216, 181, 108, 0.34);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
             font-size: 15px;
             letter-spacing: 0.22em;
@@ -193,7 +193,7 @@
             margin-bottom: 18px;
         }
 
-        /* 字号 >= 17px 防止 iOS Safari 聚焦自动放大 */
+        /* 字号 >= 18px 防止 iOS Safari 聚焦自动缩放 */
         .question-textarea {
             width: 100%;
             min-height: 120px;
@@ -219,7 +219,6 @@
             box-shadow: 0 0 0 3px rgba(216, 181, 108, 0.16);
         }
 
-        /* 空输入时的温和抖动提示 */
         @keyframes gentleShake {
             0%, 100% { transform: translateX(0); }
             20% { transform: translateX(-6px); }
@@ -277,12 +276,12 @@
             margin-top: 16px;
             text-align: center;
             font-size: 13px;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.16em;
             color: rgba(196, 184, 218, 0.72);
         }
 
         /* =========================================================
-           7. 视图二：洗牌仪式动画（约 1.2s 非阻塞过渡）
+           7. 视图二：洗牌仪式动画（约 1.1s 非阻塞过渡）
            ========================================================= */
         .ritual-stage {
             width: 100%;
@@ -308,7 +307,7 @@
             height: 210px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(216, 181, 108, 0.26) 0%, transparent 70%);
-            animation: auraPulse 1.2s ease-in-out infinite;
+            animation: auraPulse 1.1s ease-in-out infinite;
             pointer-events: none;
         }
 
@@ -320,7 +319,7 @@
         .mini-card {
             position: absolute;
             width: 126px;
-            height: 212px;
+            height: 216px;
             border-radius: 12px;
             border: 1.5px solid rgba(216, 181, 108, 0.72);
             background: #140d26;
@@ -329,11 +328,11 @@
         }
 
         .mini-card-left {
-            animation: shuffleLeft 0.65s ease-in-out infinite;
+            animation: shuffleLeft 0.62s ease-in-out infinite;
         }
 
         .mini-card-right {
-            animation: shuffleRight 0.65s ease-in-out infinite;
+            animation: shuffleRight 0.62s ease-in-out infinite;
         }
 
         .mini-card-center {
@@ -357,7 +356,7 @@
             font-size: 16px;
             letter-spacing: 0.26em;
             color: var(--gold-bright);
-            animation: textFade 1.2s ease-in-out infinite;
+            animation: textFade 1.1s ease-in-out infinite;
         }
 
         @keyframes textFade {
@@ -366,7 +365,7 @@
         }
 
         /* =========================================================
-           8. 视图三：抽牌结果展示（100% 正向，单屏截图优化）
+           8. 视图三：抽牌结果展示（单屏截图优化 + 顺逆位精准控制）
            ========================================================= */
         .result-stage {
             width: 100%;
@@ -393,26 +392,26 @@
         }
 
         .question-summary-text {
-            font-size: 19px;
+            font-size: clamp(19px, 4.8vw, 21px);
             font-weight: 500;
             line-height: 1.48;
             color: var(--text-ivory);
             word-break: break-word;
         }
 
-        /* 3D 翻牌容器（严格正向，无任何 180deg 图片旋转） */
+        /* 3D 翻牌容器（经典塔罗比例 1.72:1） */
         .card-scene {
             perspective: 1200px;
             -webkit-perspective: 1200px;
-            width: 224px;
-            height: 382px;
+            width: 226px;
+            height: 389px;
             margin-bottom: 18px;
         }
 
         @media (min-width: 420px) {
             .card-scene {
-                width: 238px;
-                height: 405px;
+                width: 242px;
+                height: 416px;
             }
         }
 
@@ -445,7 +444,7 @@
             -webkit-transform: rotateY(180deg);
             background: #140d24;
             padding: 6px;
-            border: 1.5px solid rgba(216, 181, 108, 0.8);
+            border: 1.5px solid rgba(216, 181, 108, 0.82);
         }
 
         .card-art-frame {
@@ -454,22 +453,28 @@
             height: 100%;
             border-radius: 9px;
             overflow: hidden;
-            border: 1px solid rgba(216, 181, 108, 0.3);
+            border: 1px solid rgba(216, 181, 108, 0.34);
             background: #130c22;
         }
 
-        /* 塔罗牌图片始终 100% 正向展示 */
+        /* 顺位 / 逆位核心控制：仅旋转牌面插画或纯图形保底，绝不旋转任何 UI 文字 */
         .card-artwork-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
             opacity: 0;
+            transform: rotate(0deg);
             transition: opacity 0.4s ease;
         }
 
         .card-artwork-img.is-loaded {
             opacity: 1;
+        }
+
+        .card-artwork-img.is-reversed,
+        .fallback-svg-wrap.is-reversed {
+            transform: rotate(180deg);
         }
 
         .card-vignette {
@@ -506,29 +511,67 @@
         .fallback-svg-wrap {
             width: 100%;
             height: 100%;
+            transform: rotate(0deg);
         }
 
-        /* 牌名展示区（严格仅展示中英文牌名，无任何解读） */
+        /* 牌名与顺逆位标识区（100% 正向显示，无任何解读文案） */
         .card-title-block {
             text-align: center;
             margin-bottom: 18px;
         }
 
+        .card-title-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
         .card-name-cn {
             font-family: var(--font-serif);
-            font-size: 31px;
+            font-size: clamp(28px, 7.2vw, 32px);
             font-weight: 700;
             letter-spacing: 0.14em;
             color: var(--gold-bright);
             line-height: 1.25;
         }
 
+        .orientation-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-family: var(--font-serif);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            line-height: 1.3;
+        }
+
+        /* 顺位徽章：暖香槟金边框与柔和金色微光 */
+        .orientation-badge.is-upright {
+            color: #fae6b8;
+            background: rgba(216, 181, 108, 0.16);
+            border: 1px solid rgba(236, 208, 140, 0.65);
+            box-shadow: 0 0 14px rgba(216, 181, 108, 0.28);
+        }
+
+        /* 逆位徽章：玫瑰紫金/绯红金边框与柔和玫瑰微光 */
+        .orientation-badge.is-reversed {
+            color: #ffd0dc;
+            background: rgba(196, 68, 118, 0.22);
+            border: 1px solid rgba(242, 122, 158, 0.68);
+            box-shadow: 0 0 14px rgba(230, 88, 132, 0.32);
+        }
+
         .card-name-en {
-            margin-top: 5px;
+            margin-top: 6px;
             font-family: Georgia, "Times New Roman", serif;
-            font-size: 15px;
+            font-size: 14.5px;
             letter-spacing: 0.2em;
-            color: rgba(206, 194, 228, 0.85);
+            color: rgba(232, 214, 178, 0.82);
             text-transform: uppercase;
         }
 
@@ -540,8 +583,8 @@
 
         .service-intro {
             font-family: var(--font-serif);
-            font-size: clamp(15.5px, 4.1vw, 17px);
-            line-height: 1.75;
+            font-size: clamp(15.5px, 4.1vw, 17.5px);
+            line-height: 1.78;
             color: var(--text-ivory);
             letter-spacing: 0.04em;
         }
@@ -554,7 +597,7 @@
             height: 1px;
             width: 100%;
             margin: 15px 0;
-            background: linear-gradient(90deg, transparent, rgba(216, 181, 108, 0.35), transparent);
+            background: linear-gradient(90deg, transparent, rgba(216, 181, 108, 0.36), transparent);
         }
 
         .service-price {
@@ -630,7 +673,7 @@
     </style>
 </head>
 <body>
-    <!-- 星空粒子画布与氛围光晕（均已设置 pointer-events: none） -->
+    <!-- 星空粒子画布与氛围光晕 -->
     <canvas id="starfield" aria-hidden="true"></canvas>
     <div class="ambient-orb" aria-hidden="true"></div>
 
@@ -664,7 +707,7 @@
                 class="question-textarea"
                 rows="4"
                 maxlength="160"
-                placeholder="请输入您想占卜的问题..."
+                placeholder="请静心默念，输入您想占卜的问题..."
             ></textarea>
 
             <p id="validation-hint" class="validation-hint hidden" role="alert">
@@ -678,7 +721,7 @@
                 <span>Sterra占卜</span>
             </button>
 
-            <p class="input-footnote">78 张经典伟特塔罗 · 随机感应抽取</p>
+            <p class="input-footnote">78 张经典伟特塔罗 · 顺逆位随机感应</p>
         </section>
 
         <!-- 视图 2：洗牌仪式过渡 -->
@@ -692,7 +735,7 @@
             <p class="ritual-text">正在为您感应牌谕...</p>
         </section>
 
-        <!-- 视图 3：抽牌结果展示（严格 100% 正向，无任何解读文案） -->
+        <!-- 视图 3：抽牌结果展示（无任何解读文案） -->
         <section id="result-view" class="result-stage hidden fade-in">
             <!-- 所占问题 -->
             <div class="question-summary-box">
@@ -712,7 +755,7 @@
                                 </svg>
                                 <span>牌面显现中</span>
                             </div>
-                            <img id="card-artwork-img" class="card-artwork-img" alt="" decoding="async" />
+                            <img id="card-artwork-img" class="card-artwork-img" alt="" decoding="async" referrerpolicy="no-referrer" />
                             <div id="card-fallback-svg" class="fallback-svg-wrap hidden"></div>
                             <div class="card-vignette"></div>
                         </div>
@@ -720,9 +763,12 @@
                 </div>
             </div>
 
-            <!-- 牌名（仅中英文名称） -->
+            <!-- 牌名与顺逆位标识（全部 100% 正向） -->
             <div class="card-title-block">
-                <h1 id="card-name-cn" class="card-name-cn"></h1>
+                <div class="card-title-row">
+                    <h1 id="card-name-cn" class="card-name-cn"></h1>
+                    <span id="card-orientation-badge" class="orientation-badge"></span>
+                </div>
                 <p id="card-name-en" class="card-name-en"></p>
             </div>
 
@@ -756,75 +802,94 @@
             'use strict';
 
             /* =========================================================
-               1. 完整 78 张经典伟特塔罗牌数据（22 大阿卡纳 + 56 小阿卡纳）
+               1. 完整 78 张经典伟特塔罗牌数据（id: "00" ~ "77"）
                ========================================================= */
             const MAJOR_ARCANA = [
-                { cn: '愚者', en: 'The Fool', numeral: '0', pktCode: 'ar00', wikiFile: 'RWS_Tarot_00_Fool.jpg', suit: 'major' },
-                { cn: '魔术师', en: 'The Magician', numeral: 'I', pktCode: 'ar01', wikiFile: 'RWS_Tarot_01_Magician.jpg', suit: 'major' },
-                { cn: '女祭司', en: 'The High Priestess', numeral: 'II', pktCode: 'ar02', wikiFile: 'RWS_Tarot_02_High_Priestess.jpg', suit: 'major' },
-                { cn: '皇后', en: 'The Empress', numeral: 'III', pktCode: 'ar03', wikiFile: 'RWS_Tarot_03_Empress.jpg', suit: 'major' },
-                { cn: '皇帝', en: 'The Emperor', numeral: 'IV', pktCode: 'ar04', wikiFile: 'RWS_Tarot_04_Emperor.jpg', suit: 'major' },
-                { cn: '教皇', en: 'The Hierophant', numeral: 'V', pktCode: 'ar05', wikiFile: 'RWS_Tarot_05_Hierophant.jpg', suit: 'major' },
-                { cn: '恋人', en: 'The Lovers', numeral: 'VI', pktCode: 'ar06', wikiFile: 'RWS_Tarot_06_Lovers.jpg', suit: 'major' },
-                { cn: '战车', en: 'The Chariot', numeral: 'VII', pktCode: 'ar07', wikiFile: 'RWS_Tarot_07_Chariot.jpg', suit: 'major' },
-                { cn: '力量', en: 'Strength', numeral: 'VIII', pktCode: 'ar08', wikiFile: 'RWS_Tarot_08_Strength.jpg', suit: 'major' },
-                { cn: '隐士', en: 'The Hermit', numeral: 'IX', pktCode: 'ar09', wikiFile: 'RWS_Tarot_09_Hermit.jpg', suit: 'major' },
-                { cn: '命运之轮', en: 'Wheel of Fortune', numeral: 'X', pktCode: 'ar10', wikiFile: 'RWS_Tarot_10_Wheel_of_Fortune.jpg', suit: 'major' },
-                { cn: '正义', en: 'Justice', numeral: 'XI', pktCode: 'ar11', wikiFile: 'RWS_Tarot_11_Justice.jpg', suit: 'major' },
-                { cn: '倒吊人', en: 'The Hanged Man', numeral: 'XII', pktCode: 'ar12', wikiFile: 'RWS_Tarot_12_Hanged_Man.jpg', suit: 'major' },
-                { cn: '死神', en: 'Death', numeral: 'XIII', pktCode: 'ar13', wikiFile: 'RWS_Tarot_13_Death.jpg', suit: 'major' },
-                { cn: '节制', en: 'Temperance', numeral: 'XIV', pktCode: 'ar14', wikiFile: 'RWS_Tarot_14_Temperance.jpg', suit: 'major' },
-                { cn: '恶魔', en: 'The Devil', numeral: 'XV', pktCode: 'ar15', wikiFile: 'RWS_Tarot_15_Devil.jpg', suit: 'major' },
-                { cn: '高塔', en: 'The Tower', numeral: 'XVI', pktCode: 'ar16', wikiFile: 'RWS_Tarot_16_Tower.jpg', suit: 'major' },
-                { cn: '星星', en: 'The Star', numeral: 'XVII', pktCode: 'ar17', wikiFile: 'RWS_Tarot_17_Star.jpg', suit: 'major' },
-                { cn: '月亮', en: 'The Moon', numeral: 'XVIII', pktCode: 'ar18', wikiFile: 'RWS_Tarot_18_Moon.jpg', suit: 'major' },
-                { cn: '太阳', en: 'The Sun', numeral: 'XIX', pktCode: 'ar19', wikiFile: 'RWS_Tarot_19_Sun.jpg', suit: 'major' },
-                { cn: '审判', en: 'Judgement', numeral: 'XX', pktCode: 'ar20', wikiFile: 'RWS_Tarot_20_Judgement.jpg', suit: 'major' },
-                { cn: '世界', en: 'The World', numeral: 'XXI', pktCode: 'ar21', wikiFile: 'RWS_Tarot_21_World.jpg', suit: 'major' }
+                { id: '00', cn: '愚者', en: 'THE FOOL', wiki: 'RWS_Tarot_00_Fool.jpg', st: 'ar00.jpg', suit: 'major' },
+                { id: '01', cn: '魔术师', en: 'THE MAGICIAN', wiki: 'RWS_Tarot_01_Magician.jpg', st: 'ar01.jpg', suit: 'major' },
+                { id: '02', cn: '女祭司', en: 'THE HIGH PRIESTESS', wiki: 'RWS_Tarot_02_High_Priestess.jpg', st: 'ar02.jpg', suit: 'major' },
+                { id: '03', cn: '皇后', en: 'THE EMPRESS', wiki: 'RWS_Tarot_03_Empress.jpg', st: 'ar03.jpg', suit: 'major' },
+                { id: '04', cn: '皇帝', en: 'THE EMPEROR', wiki: 'RWS_Tarot_04_Emperor.jpg', st: 'ar04.jpg', suit: 'major' },
+                { id: '05', cn: '教皇', en: 'THE HIEROPHANT', wiki: 'RWS_Tarot_05_Hierophant.jpg', st: 'ar05.jpg', suit: 'major' },
+                { id: '06', cn: '恋人', en: 'THE LOVERS', wiki: 'RWS_Tarot_06_Lovers.jpg', st: 'ar06.jpg', suit: 'major' },
+                { id: '07', cn: '战车', en: 'THE CHARIOT', wiki: 'RWS_Tarot_07_Chariot.jpg', st: 'ar07.jpg', suit: 'major' },
+                { id: '08', cn: '力量', en: 'STRENGTH', wiki: 'RWS_Tarot_08_Strength.jpg', st: 'ar08.jpg', suit: 'major' },
+                { id: '09', cn: '隐士', en: 'THE HERMIT', wiki: 'RWS_Tarot_09_Hermit.jpg', st: 'ar09.jpg', suit: 'major' },
+                { id: '10', cn: '命运之轮', en: 'WHEEL OF FORTUNE', wiki: 'RWS_Tarot_10_Wheel_of_Fortune.jpg', st: 'ar10.jpg', suit: 'major' },
+                { id: '11', cn: '正义', en: 'JUSTICE', wiki: 'RWS_Tarot_11_Justice.jpg', st: 'ar11.jpg', suit: 'major' },
+                { id: '12', cn: '倒吊人', en: 'THE HANGED MAN', wiki: 'RWS_Tarot_12_Hanged_Man.jpg', st: 'ar12.jpg', suit: 'major' },
+                { id: '13', cn: '死神', en: 'DEATH', wiki: 'RWS_Tarot_13_Death.jpg', st: 'ar13.jpg', suit: 'major' },
+                { id: '14', cn: '节制', en: 'TEMPERANCE', wiki: 'RWS_Tarot_14_Temperance.jpg', st: 'ar14.jpg', suit: 'major' },
+                { id: '15', cn: '恶魔', en: 'THE DEVIL', wiki: 'RWS_Tarot_15_Devil.jpg', st: 'ar15.jpg', suit: 'major' },
+                { id: '16', cn: '高塔', en: 'THE TOWER', wiki: 'RWS_Tarot_16_Tower.jpg', st: 'ar16.jpg', suit: 'major' },
+                { id: '17', cn: '星星', en: 'THE STAR', wiki: 'RWS_Tarot_17_Star.jpg', st: 'ar17.jpg', suit: 'major' },
+                { id: '18', cn: '月亮', en: 'THE MOON', wiki: 'RWS_Tarot_18_Moon.jpg', st: 'ar18.jpg', suit: 'major' },
+                { id: '19', cn: '太阳', en: 'THE SUN', wiki: 'RWS_Tarot_19_Sun.jpg', st: 'ar19.jpg', suit: 'major' },
+                { id: '20', cn: '审判', en: 'JUDGEMENT', wiki: 'RWS_Tarot_20_Judgement.jpg', st: 'ar20.jpg', suit: 'major' },
+                { id: '21', cn: '世界', en: 'THE WORLD', wiki: 'RWS_Tarot_21_World.jpg', st: 'ar21.jpg', suit: 'major' }
             ];
 
             const MINOR_SUITS = [
-                { suitKey: 'wands', cn: '权杖', en: 'Wands', pktPrefix: 'wa', wikiPrefix: 'Wands' },
-                { suitKey: 'cups', cn: '圣杯', en: 'Cups', pktPrefix: 'cu', wikiPrefix: 'Cups' },
-                { suitKey: 'swords', cn: '宝剑', en: 'Swords', pktPrefix: 'sw', wikiPrefix: 'Swords' },
-                { suitKey: 'pentacles', cn: '星币', en: 'Pentacles', pktPrefix: 'pe', wikiPrefix: 'Pents' }
+                { suitKey: 'wands', cn: '权杖', en: 'WANDS', stPrefix: 'wa', wikiPrefix: 'Wands' },
+                { suitKey: 'cups', cn: '圣杯', en: 'CUPS', stPrefix: 'cu', wikiPrefix: 'Cups' },
+                { suitKey: 'swords', cn: '宝剑', en: 'SWORDS', stPrefix: 'sw', wikiPrefix: 'Swords' },
+                { suitKey: 'pentacles', cn: '星币', en: 'PENTACLES', stPrefix: 'pe', wikiPrefix: 'Pents' }
             ];
 
             const MINOR_RANKS = [
-                { cn: '王牌', en: 'Ace', numeral: 'I', pktSuffix: 'ac', wikiNum: '01' },
-                { cn: '二', en: 'Two', numeral: 'II', pktSuffix: '02', wikiNum: '02' },
-                { cn: '三', en: 'Three', numeral: 'III', pktSuffix: '03', wikiNum: '03' },
-                { cn: '四', en: 'Four', numeral: 'IV', pktSuffix: '04', wikiNum: '04' },
-                { cn: '五', en: 'Five', numeral: 'V', pktSuffix: '05', wikiNum: '05' },
-                { cn: '六', en: 'Six', numeral: 'VI', pktSuffix: '06', wikiNum: '06' },
-                { cn: '七', en: 'Seven', numeral: 'VII', pktSuffix: '07', wikiNum: '07' },
-                { cn: '八', en: 'Eight', numeral: 'VIII', pktSuffix: '08', wikiNum: '08' },
-                { cn: '九', en: 'Nine', numeral: 'IX', pktSuffix: '09', wikiNum: '09' },
-                { cn: '十', en: 'Ten', numeral: 'X', pktSuffix: '10', wikiNum: '10' },
-                { cn: '侍从', en: 'Page', numeral: 'PAGE', pktSuffix: 'pa', wikiNum: '11' },
-                { cn: '骑士', en: 'Knight', numeral: 'KNIGHT', pktSuffix: 'kn', wikiNum: '12' },
-                { cn: '王后', en: 'Queen', numeral: 'QUEEN', pktSuffix: 'qu', wikiNum: '13' },
-                { cn: '国王', en: 'King', numeral: 'KING', pktSuffix: 'ki', wikiNum: '14' }
+                { cn: '王牌', en: 'ACE', stSuffix: 'ac', wikiNum: '01' },
+                { cn: '二', en: 'TWO', stSuffix: '02', wikiNum: '02' },
+                { cn: '三', en: 'THREE', stSuffix: '03', wikiNum: '03' },
+                { cn: '四', en: 'FOUR', stSuffix: '04', wikiNum: '04' },
+                { cn: '五', en: 'FIVE', stSuffix: '05', wikiNum: '05' },
+                { cn: '六', en: 'SIX', stSuffix: '06', wikiNum: '06' },
+                { cn: '七', en: 'SEVEN', stSuffix: '07', wikiNum: '07' },
+                { cn: '八', en: 'EIGHT', stSuffix: '08', wikiNum: '08' },
+                { cn: '九', en: 'NINE', stSuffix: '09', wikiNum: '09' },
+                { cn: '十', en: 'TEN', stSuffix: '10', wikiNum: '10' },
+                { cn: '侍从', en: 'PAGE', stSuffix: 'pa', wikiNum: '11' },
+                { cn: '骑士', en: 'KNIGHT', stSuffix: 'kn', wikiNum: '12' },
+                { cn: '王后', en: 'QUEEN', stSuffix: 'qu', wikiNum: '13' },
+                { cn: '国王', en: 'KING', stSuffix: 'ki', wikiNum: '14' }
             ];
 
             const FULL_TAROT_DECK = MAJOR_ARCANA.slice();
+            let cardCounter = 22;
             for (let s = 0; s < MINOR_SUITS.length; s++) {
                 const suit = MINOR_SUITS[s];
                 for (let r = 0; r < MINOR_RANKS.length; r++) {
                     const rank = MINOR_RANKS[r];
                     FULL_TAROT_DECK.push({
+                        id: String(cardCounter++).padStart(2, '0'),
                         cn: suit.cn + rank.cn,
-                        en: rank.en + ' of ' + suit.en,
-                        numeral: rank.numeral,
-                        pktCode: suit.pktPrefix + rank.pktSuffix,
-                        wikiFile: suit.wikiPrefix + rank.wikiNum + '.jpg',
+                        en: rank.en + ' OF ' + suit.en,
+                        wiki: suit.wikiPrefix + rank.wikiNum + '.jpg',
+                        st: suit.stPrefix + rank.stSuffix + '.jpg',
                         suit: suit.suitKey
                     });
                 }
             }
 
             /* =========================================================
-               2. 星空粒子背景动画（自适应尺寸）
+               2. 加密级随机数工具（crypto.getRandomValues + 兼容回退）
+               ========================================================= */
+            function getSecureRandomInt(maxExclusive) {
+                if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                    const maxUint32 = 0xffffffff;
+                    const limit = maxUint32 - ((maxUint32 + 1) % maxExclusive);
+                    const buf = new Uint32Array(1);
+                    let val;
+                    do {
+                        window.crypto.getRandomValues(buf);
+                        val = buf[0];
+                    } while (val > limit);
+                    return val % maxExclusive;
+                }
+                return Math.floor(Math.random() * maxExclusive);
+            }
+
+            /* =========================================================
+               3. 星空粒子背景动画
                ========================================================= */
             function initStarfield() {
                 const canvas = document.getElementById('starfield');
@@ -850,7 +915,7 @@
                             y: Math.random() * height,
                             r: Math.random() * 1.35 + 0.35,
                             baseAlpha: Math.random() * 0.55 + 0.2,
-                            speed: Math.random() * 0.015 + 0.005,
+                            speed: Math.random() * 0.014 + 0.005,
                             phase: Math.random() * Math.PI * 2
                         });
                     }
@@ -876,11 +941,12 @@
             }
 
             /* =========================================================
-               3. 鎏金卡背 SVG 与离线备用牌面 SVG
+               4. 鎏金卡背 SVG 与纯几何无文字保底牌面 SVG
+                  （严禁包含任何文字，防止逆位旋转 180° 时出现倒字）
                ========================================================= */
             function getCardBackSVG() {
                 return (
-                    '<svg viewBox="0 0 240 408" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+                    '<svg viewBox="0 0 240 412" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
                     '<defs>' +
                     '<linearGradient id="cbBg" x1="0%" y1="0%" x2="100%" y2="100%">' +
                     '<stop offset="0%" stop-color="#221540"/><stop offset="100%" stop-color="#110a22"/>' +
@@ -889,59 +955,63 @@
                     '<stop offset="0%" stop-color="#f7e3b5"/><stop offset="100%" stop-color="#b48a3e"/>' +
                     '</linearGradient>' +
                     '</defs>' +
-                    '<rect width="240" height="408" fill="url(#cbBg)"/>' +
-                    '<rect x="10" y="10" width="220" height="388" rx="9" fill="none" stroke="url(#cbGold)" stroke-width="1.3" stroke-opacity="0.8"/>' +
-                    '<rect x="17" y="17" width="206" height="374" rx="6" fill="none" stroke="url(#cbGold)" stroke-width="0.7" stroke-opacity="0.45"/>' +
-                    '<g stroke="url(#cbGold)" fill="none" opacity="0.85">' +
-                    '<circle cx="120" cy="204" r="56" stroke-width="1.1"/>' +
-                    '<circle cx="120" cy="204" r="42" stroke-dasharray="3 4" stroke-width="0.9"/>' +
-                    '<path d="M120 132 L131 193 L192 204 L131 215 L120 276 L109 215 L48 204 L109 193 Z" fill="url(#cbGold)" fill-opacity="0.16" stroke-width="1.2"/>' +
+                    '<rect width="240" height="412" fill="url(#cbBg)"/>' +
+                    '<rect x="10" y="10" width="220" height="392" rx="9" fill="none" stroke="url(#cbGold)" stroke-width="1.3" stroke-opacity="0.8"/>' +
+                    '<rect x="17" y="17" width="206" height="378" rx="6" fill="none" stroke="url(#cbGold)" stroke-width="0.7" stroke-opacity="0.45"/>' +
+                    '<g stroke="url(#cbGold)" fill="none" opacity="0.86">' +
+                    '<circle cx="120" cy="206" r="56" stroke-width="1.1"/>' +
+                    '<circle cx="120" cy="206" r="42" stroke-dasharray="3 4" stroke-width="0.9"/>' +
+                    '<path d="M120 134 L131 195 L192 206 L131 217 L120 278 L109 217 L48 206 L109 195 Z" fill="url(#cbGold)" fill-opacity="0.16" stroke-width="1.2"/>' +
                     '<circle cx="120" cy="68" r="10" stroke-width="1"/>' +
-                    '<circle cx="120" cy="340" r="10" stroke-width="1"/>' +
+                    '<circle cx="120" cy="344" r="10" stroke-width="1"/>' +
                     '</g>' +
                     '</svg>'
                 );
             }
 
             function getFallbackCardSVG(card) {
-                let emblem = '<path d="M120 148 L131 193 L176 204 L131 215 L120 260 L109 215 L64 204 L109 193 Z" fill="url(#fbGold)" fill-opacity="0.22" stroke-width="1.3"/>';
+                let emblem = '<path d="M120 132 L134 192 L194 206 L134 220 L120 280 L106 220 L46 206 L106 192 Z" fill="url(#fbGold)" fill-opacity="0.18" stroke-width="1.5"/>';
                 if (card.suit === 'wands') {
-                    emblem = '<line x1="120" y1="146" x2="120" y2="262" stroke-width="3" stroke-linecap="round"/><path d="M120 166 C134 156 140 164 132 174 M120 198 C106 188 100 196 108 206" stroke-width="1.4"/>';
+                    emblem = '<line x1="120" y1="124" x2="120" y2="288" stroke-width="3.2" stroke-linecap="round"/><path d="M120 148 C142 134 148 148 136 160 M120 186 C98 172 92 186 104 198 M120 226 C142 212 148 226 136 238" stroke-width="1.5"/>';
                 } else if (card.suit === 'cups') {
-                    emblem = '<path d="M90 164 H150 C150 202 136 218 120 218 C104 218 90 202 90 164 Z M120 218 V248 M98 248 H142" stroke-width="1.6"/>';
+                    emblem = '<path d="M84 152 H156 C156 200 140 222 120 222 C100 222 84 200 84 152 Z M120 222 V264 M94 264 H146" stroke-width="1.8"/><path d="M100 136 Q120 120 140 136" stroke-width="1.2"/>';
                 } else if (card.suit === 'swords') {
-                    emblem = '<path d="M120 142 L126 226 H114 Z M96 226 H144 M120 226 V258" stroke-width="1.6"/>';
+                    emblem = '<path d="M120 116 L128 232 H112 Z M90 232 H150 M120 232 V276" stroke-width="1.8"/><circle cx="120" cy="282" r="5" stroke-width="1.4"/>';
                 } else if (card.suit === 'pentacles') {
-                    emblem = '<circle cx="120" cy="204" r="44" stroke-width="1.5"/><path d="M120 164 L132 238 L84 190 L156 190 L108 238 Z" stroke-width="1.2"/>';
+                    emblem = '<circle cx="120" cy="206" r="54" stroke-width="1.6"/><circle cx="120" cy="206" r="46" stroke-width="0.9" stroke-opacity="0.65"/><path d="M120 158 L135 246 L76 190 L164 190 L105 246 Z" stroke-width="1.3"/>';
                 }
 
                 return (
-                    '<svg viewBox="0 0 240 408" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+                    '<svg viewBox="0 0 240 412" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
                     '<defs>' +
                     '<linearGradient id="fbBg" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                    '<stop offset="0%" stop-color="#20143b"/><stop offset="100%" stop-color="#110a22"/>' +
+                    '<stop offset="0%" stop-color="#221540"/><stop offset="100%" stop-color="#110a22"/>' +
                     '</linearGradient>' +
                     '<linearGradient id="fbGold" x1="0%" y1="0%" x2="100%" y2="100%">' +
                     '<stop offset="0%" stop-color="#f7e3b5"/><stop offset="100%" stop-color="#b48a3e"/>' +
                     '</linearGradient>' +
                     '</defs>' +
-                    '<rect width="240" height="408" fill="url(#fbBg)"/>' +
-                    '<rect x="12" y="12" width="216" height="384" rx="8" fill="none" stroke="url(#fbGold)" stroke-width="1.2" stroke-opacity="0.72"/>' +
-                    '<text x="120" y="54" text-anchor="middle" fill="url(#fbGold)" font-family="Georgia, serif" font-size="14" letter-spacing="3">' + card.numeral + '</text>' +
-                    '<g stroke="url(#fbGold)" fill="none">' + emblem + '</g>' +
-                    '<text x="120" y="346" text-anchor="middle" fill="#f7e3b5" font-family="Songti SC, serif" font-size="20" font-weight="700" letter-spacing="3">' + card.cn + '</text>' +
-                    '<text x="120" y="370" text-anchor="middle" fill="url(#fbGold)" font-family="Georgia, serif" font-size="10" letter-spacing="1.8" opacity="0.85">' + card.en.toUpperCase() + '</text>' +
+                    '<rect width="240" height="412" fill="url(#fbBg)"/>' +
+                    '<rect x="12" y="12" width="216" height="388" rx="9" fill="none" stroke="url(#fbGold)" stroke-width="1.3" stroke-opacity="0.78"/>' +
+                    '<rect x="20" y="20" width="200" height="372" rx="6" fill="none" stroke="url(#fbGold)" stroke-width="0.7" stroke-opacity="0.4"/>' +
+                    '<g stroke="url(#fbGold)" fill="none" opacity="0.9">' +
+                    '<path d="M120 44 L124 56 L136 60 L124 64 L120 76 L116 64 L104 60 L116 56 Z" fill="url(#fbGold)" fill-opacity="0.25" stroke-width="1"/>' +
+                    '<circle cx="120" cy="206" r="78" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.55"/>' +
+                    emblem +
+                    '<path d="M98 346 A22 22 0 0 0 142 346 A16 16 0 0 1 98 346 Z" fill="url(#fbGold)" fill-opacity="0.22" stroke-width="1.1"/>' +
+                    '</g>' +
                     '</svg>'
                 );
             }
 
             /* =========================================================
-               4. 异步多源牌面加载（绝不阻塞按钮与翻牌流程）
+               5. 多线路异步牌面加载（本地 cards/ 优先 + 国际双源容错）
                ========================================================= */
             function loadCardArtworkAsync(card, drawToken, onLoaded, onAllFailed) {
                 const candidateUrls = [
-                    'https://www.sacred-texts.com/tarot/pkt/img/' + card.pktCode + '.jpg',
-                    'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(card.wikiFile)
+                    './cards/' + card.id + '.jpg',
+                    'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(card.wiki) + '?width=500',
+                    'https://www.sacred-texts.com/tarot/pkt/img/' + card.st
                 ];
 
                 let idx = 0;
@@ -955,8 +1025,11 @@
 
                     const url = candidateUrls[idx++];
                     const probe = new Image();
+                    probe.referrerPolicy = 'no-referrer';
                     let finished = false;
 
+                    // 本地路径超时设短一些，避免无本地目录时长时间等待
+                    const timeoutMs = idx === 1 ? 2200 : 5000;
                     const timer = setTimeout(function () {
                         if (!finished) {
                             finished = true;
@@ -964,7 +1037,7 @@
                             probe.onerror = null;
                             tryNext();
                         }
-                    }, 5000);
+                    }, timeoutMs);
 
                     probe.onload = function () {
                         if (finished || drawToken !== activeDrawToken) return;
@@ -987,7 +1060,7 @@
             }
 
             /* =========================================================
-               5. DOM 元素绑定与交互状态管理
+               6. DOM 元素绑定与抽牌状态机
                ========================================================= */
             const inputView = document.getElementById('input-view');
             const ritualView = document.getElementById('ritual-view');
@@ -1007,6 +1080,7 @@
 
             const cardNameCn = document.getElementById('card-name-cn');
             const cardNameEn = document.getElementById('card-name-en');
+            const cardOrientationBadge = document.getElementById('card-orientation-badge');
 
             const ritualCardLeft = document.getElementById('ritual-card-left');
             const ritualCardRight = document.getElementById('ritual-card-right');
@@ -1038,7 +1112,6 @@
             function triggerEmptyInputFeedback() {
                 validationHint.classList.remove('hidden');
                 questionInput.classList.remove('input-shake');
-                // 强制重排以重复触发抖动动画
                 void questionInput.offsetWidth;
                 questionInput.classList.add('input-shake');
                 questionInput.focus();
@@ -1057,29 +1130,39 @@
                 activeDrawToken += 1;
                 const drawToken = activeDrawToken;
 
-                // 随机抽取 78 张塔罗牌中的 1 张（100% 正向）
-                const randomIndex = Math.floor(Math.random() * FULL_TAROT_DECK.length);
+                // 等概率抽取 78 张牌中的 1 张，并以 50% 概率决定顺位 / 逆位
+                const randomIndex = getSecureRandomInt(FULL_TAROT_DECK.length);
                 const drawnCard = FULL_TAROT_DECK[randomIndex];
+                const isReversed = getSecureRandomInt(2) === 1;
 
-                // 立即同步切换至洗牌视图
+                // 立即同步切换至洗牌仪式视图
                 inputView.classList.add('hidden');
                 resultView.classList.add('hidden');
                 ritualView.classList.remove('hidden');
 
-                // 准备结果视图数据
+                // 准备结果页内容
                 tarotCardInner.classList.remove('is-flipped');
                 displayQuestion.textContent = question;
                 cardNameCn.textContent = drawnCard.cn;
                 cardNameEn.textContent = drawnCard.en;
 
+                // 设置顺位 / 逆位徽章（100% 正向显示）
+                cardOrientationBadge.textContent = isReversed ? '逆位' : '顺位';
+                cardOrientationBadge.classList.remove('is-upright', 'is-reversed');
+                cardOrientationBadge.classList.add(isReversed ? 'is-reversed' : 'is-upright');
+
+                // 仅旋转牌面插画或保底图形，绝不旋转任何文本
+                cardArtworkImg.classList.toggle('is-reversed', isReversed);
+                cardFallbackSvg.classList.toggle('is-reversed', isReversed);
+
                 cardShimmer.classList.remove('hidden');
                 cardFallbackSvg.classList.add('hidden');
                 cardFallbackSvg.innerHTML = '';
                 cardArtworkImg.classList.remove('hidden', 'is-loaded');
-                cardArtworkImg.alt = drawnCard.cn + ' (' + drawnCard.en + ')';
+                cardArtworkImg.alt = drawnCard.cn + ' ' + (isReversed ? '逆位' : '顺位') + ' (' + drawnCard.en + ')';
                 cardArtworkImg.removeAttribute('src');
 
-                // 后台异步加载真实牌面图片（绝不阻塞过渡）
+                // 后台异步预加载真实牌面图片（不阻塞仪式与翻牌）
                 loadCardArtworkAsync(
                     drawnCard,
                     drawToken,
@@ -1098,7 +1181,7 @@
                     }
                 );
 
-                // 约 1.2 秒后展示结果并执行 3D 翻牌
+                // 约 1.1 秒后切入结果页并触发 3D 翻牌
                 ritualTimer = setTimeout(function () {
                     if (drawToken !== activeDrawToken) return;
                     ritualView.classList.add('hidden');
@@ -1108,10 +1191,10 @@
                         if (drawToken !== activeDrawToken) return;
                         tarotCardInner.classList.add('is-flipped');
                     }, 100);
-                }, 1200);
+                }, 1100);
             }
 
-            // 输入内容时隐藏提示
+            // 输入时清除空校验提示
             questionInput.addEventListener('input', function () {
                 if (questionInput.value.trim().length > 0) {
                     validationHint.classList.add('hidden');
@@ -1119,7 +1202,7 @@
                 }
             });
 
-            // 支持回车提交（安全兼容中文输入法组词阶段）
+            // 回车提交（严格检测 !e.isComposing 兼容中文输入法）
             questionInput.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
                     e.preventDefault();
